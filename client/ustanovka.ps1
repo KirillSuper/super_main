@@ -22,17 +22,6 @@ function Get-Doubles($mods){
     $m=[regex]::Match($x,'(?s)\[\[mods\]\].*?modId\s*=\s*["'']([^"'']+)'); if($m.Success){ $id=$m.Groups[1].Value; if(-not $ids[$id]){ $ids[$id]=@() }; $ids[$id]+=$j.Name } } } finally { $z.Dispose() } } catch {} }
   $ids.GetEnumerator() | ? { $_.Value.Count -gt 1 }
 }
-function Set-PackList($f,$id){
-  $t="[]"; if(Test-Path -LiteralPath $f){ $t=[IO.File]::ReadAllText($f) }; if($t.Contains("`"$id`"")){ return }
-  $sep=","; if($t -match "^\s*\[\s*\]\s*$"){ $sep="" }; $n=([regex]"\[\s*").Replace($t,"[`n  `"$id`"$sep`n  ",1); $null=ConvertFrom-Json $n
-  $null=New-Item -ItemType Directory -Force -Path (Split-Path $f); [IO.File]::WriteAllText($f,$n,(New-Object Text.UTF8Encoding $false))
-}
-function Set-Ru($mc){
-  $z="Superior-RU-2.0.2.zip"; if(-not (Test-Path -LiteralPath "$mc\resourcepacks\$z")){ return $false }
-  Set-PackList "$mc\config\superior_lib-resource-packs.json" "file/$z"; Set-PackList "$mc\config\superior_lib-global-datapacks.json" "superior_lib_global/$z"
-  foreach($r in "options.txt","config\defaultoptions\options.txt"){ $f="$mc\$r"; if(Test-Path -LiteralPath $f){ $t=[IO.File]::ReadAllText($f); if($t -match "(?m)^lang:"){ [IO.File]::WriteAllText($f,($t -replace "(?m)^lang:[^\r\n]*","lang:ru_ru"),(New-Object Text.UTF8Encoding $false)); return $true } } }
-  return $true
-}
 try {
   Say '=== Superior с автообновлением ===' Cyan
   if(-not $env:SUP_TEST){ while(Get-Process -Name freesmlauncher,prismlauncher -EA 0){ Say 'Закрой лаунчер и игру, потом нажми Enter.' Yellow; [void](Read-Host) } }
@@ -65,7 +54,7 @@ try {
     Say '[3/3] Первое обновление и проверка, около минуты.'
     $env:INST_JAVA=$java; $log="$mc\obnovlenie.log"; $ErrorActionPreference='Continue'; $out=& "$mc\obnovit.bat" 2>&1 | % { "$_" }; $ErrorActionPreference='Stop'; [IO.File]::WriteAllLines($log,[string[]]$out)
     $ok=[bool]($out -match 'Finished successfully'); $new=@($out -match '\) Downloaded ')
-    $ru=$ok -and (Set-Ru $mc)
+    $ru=$ok -and (Test-Path -LiteralPath "$mc\resourcepacks\Superior-RU-2.0.2.zip") -and [bool](Select-String -LiteralPath "$mc\options.txt" -Pattern "^lang:ru_ru" -Quiet -EA 0)
     $dbl=@(Get-Doubles "$mc\mods")
     Say ''
     if($ok){ Say "РАБОТАЕТ. Скачано файлов: $($new.Count), модов в сборке: $(@(Get-ChildItem -LiteralPath "$mc\mods" -Filter *.jar).Count)." Green } else { Say "ОБНОВЛЕНИЕ НЕ ПРОШЛО. Скинь файл $log" Red }

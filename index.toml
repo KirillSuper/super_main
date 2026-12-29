@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "after-update.ps1"
+hash = "6636ea6c450ae924ab8167ebe6a7c6f419048b4cdae31c1032f125763f181bd3"
+
+[[files]]
 file = "datapacks/Superior-RU-2.0.2.zip"
 hash = "f5b5e02a7544d493ee7a7b698d35950dea51dae75f24bf4a5480045327c0ce37"
 
@@ -1603,6 +1607,10 @@ metafile = true
 file = "mods/zipline-forge-1-20-1-1-3-0.pw.toml"
 hash = "b978254068cf77ceaf4b1538cf3467a9930bfc1860fa591ede50d74fd487e591"
 metafile = true
+
+[[files]]
+file = "obnovit.bat"
+hash = "3096ee1f15987d10f3a46c96c0a67a715733e11434cd3e88facbe998aebb6d51"
 
 [[files]]
 file = "resourcepacks/Superior-RU-2.0.2.zip"
