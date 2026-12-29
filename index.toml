@@ -1,6 +1,14 @@
 hash-format = "sha256"
 
 [[files]]
+file = "datapacks/Superior-RU-2.0.2.zip"
+hash = "f5b5e02a7544d493ee7a7b698d35950dea51dae75f24bf4a5480045327c0ce37"
+
+[[files]]
+file = "kubejs/server_scripts/superior_ru.js"
+hash = "9423427a9b46b55192d310f7efc007e902c4eeb93cc4f94d62cd22e10ee5b279"
+
+[[files]]
 file = "mods/acceleratedrecoiling-20-1-12-alpha-all.pw.toml"
 hash = "012418c5942d00c67dfe243d172076d0c41d0a252df415c5a4441c5463b226db"
 metafile = true
@@ -1423,6 +1431,10 @@ hash = "3d5bdf0fc1a5f8f8f99c8b7e6d27aef49f4a2027e24f878c155794bac701f878"
 metafile = true
 
 [[files]]
+file = "mods/superior_ru_ui-1.0.0.jar"
+hash = "d4163adc47561b95b7e59d772ceaf30af502de25cadfd2b0e17c6cd91f4f40e4"
+
+[[files]]
 file = "mods/supplementaries-1-20-3-1-44-forge.pw.toml"
 hash = "13cc94bdce2888695845808a6e046a9685020f5d225798b8a0b4225196dcb82b"
 metafile = true
@@ -1591,6 +1603,10 @@ metafile = true
 file = "mods/zipline-forge-1-20-1-1-3-0.pw.toml"
 hash = "b978254068cf77ceaf4b1538cf3467a9930bfc1860fa591ede50d74fd487e591"
 metafile = true
+
+[[files]]
+file = "resourcepacks/Superior-RU-2.0.2.zip"
+hash = "f5b5e02a7544d493ee7a7b698d35950dea51dae75f24bf4a5480045327c0ce37"
 
 [[files]]
 file = "resourcepacks/abibliophobia.pw.toml"
