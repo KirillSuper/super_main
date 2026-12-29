@@ -3,6 +3,8 @@
 Саму Superior 2.0.2 ставят отдельно. Моды с Modrinth качаются с Modrinth, в репозитории только их описания и свои моды.
 
 ## Установка
-1. Сделать в лаунчере (Prism или Freesm) копию сборки Superior 2.0.2.
-2. Распаковать `obnovlenie.zip` в папку `minecraft` этой копии.
-3. Изменить → Настройки → Пользовательские команды → команда перед запуском: `cmd /c obnovit.bat`
+1. Поставить в Prism или Freesm обычную Superior 2.0.2 и запустить один раз.
+2. Закрыть лаунчер, скачать [ustanovka.zip](https://github.com/KirillSuper/super_main/raw/main/ustanovka.zip), распаковать и запустить `USTANOVIT.bat`.
+3. Когда напишет «РАБОТАЕТ», открыть лаунчер и запускать сборку «Superior GIT».
+
+Вручную: распаковать `obnovlenie.zip` в папку `minecraft` сборки и вписать команду перед запуском `cmd /c obnovit.bat`.
