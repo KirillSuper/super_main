@@ -1,0 +1,13 @@
+name = "immersive_gateways-forge-0.0.7+1.20.1.jar"
+filename = "immersive_gateways-forge-0.0.7+1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3hZmBMYA/versions/jG6H1IXd/immersive_gateways-forge-0.0.7%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "c6bfcbb7033354759ac604a4b028dd7a964f93f687198ca3ee2baa15fcc45c5d6bcc4ac4c46f838583863509893c7eabd9488a0d01176183dd88b2ea14740c4c"
+
+[update]
+[update.modrinth]
+mod-id = "3hZmBMYA"
+version = "jG6H1IXd"

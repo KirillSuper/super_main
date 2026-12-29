@@ -1,0 +1,13 @@
+name = "wabbanode-companion-forge-1.20.1-1.0.1.jar"
+filename = "wabbanode-companion-forge-1.20.1-1.0.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/LGtrPTzj/versions/CMrntcLt/wabbanode-companion-forge-1.20.1-1.0.1.jar"
+hash-format = "sha512"
+hash = "43211c6961733ae810f8ea4443a03a0d01d2fcdd62cbe7fcb66c23ab11e18080fb20c2196a06cb0b272441eeb4c4a40a4f25523069c95c991490fd3f35496ab5"
+
+[update]
+[update.modrinth]
+mod-id = "LGtrPTzj"
+version = "CMrntcLt"

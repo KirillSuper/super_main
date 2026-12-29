@@ -1,0 +1,13 @@
+name = "collective-1.20.1-8.69.jar"
+filename = "collective-1.20.1-8.69.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/e0M1UDsY/versions/8XdW5avg/collective-1.20.1-8.69.jar"
+hash-format = "sha512"
+hash = "cf3459a40e8a05a119e8cb66e297b8a9dbe111cdbe9823e3e5a2e4673dd111b41ae14367dceabcd800aa5e199a64a3e08991d460915c374eb11ff482c6dfcae2"
+
+[update]
+[update.modrinth]
+mod-id = "e0M1UDsY"
+version = "8XdW5avg"

@@ -1,0 +1,13 @@
+name = "tooltipoverhaul-forge-1.20.1-2.0.5.jar"
+filename = "tooltipoverhaul-forge-1.20.1-2.0.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/vRFcG5n6/versions/3HPzDdkg/tooltipoverhaul-forge-1.20.1-2.0.5.jar"
+hash-format = "sha512"
+hash = "9e1892e0097af005ac2340c93577c635c9c50ecaceb7a236bae38fd6adc7c422f416ae46fd79961d862894f03ef5567f1c2983a42cd583006c7a61f861b4cd8c"
+
+[update]
+[update.modrinth]
+mod-id = "vRFcG5n6"
+version = "3HPzDdkg"

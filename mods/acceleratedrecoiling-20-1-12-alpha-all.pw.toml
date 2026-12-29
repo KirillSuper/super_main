@@ -1,0 +1,13 @@
+name = "acceleratedrecoiling-20.1.12-alpha-all.jar"
+filename = "acceleratedrecoiling-20.1.12-alpha-all.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/mMXtqi5e/versions/CDNhkVFn/acceleratedrecoiling-20.1.12-alpha-all.jar"
+hash-format = "sha512"
+hash = "fc89dbea5fd378dbde4e142db6cac4ffded95ac0e3a7d4b798c71407374a3b1b0e21274760ddbdc3e957c1de210819ae4a0fc76823efdf0bbdbcba9e23d5831c"
+
+[update]
+[update.modrinth]
+mod-id = "mMXtqi5e"
+version = "CDNhkVFn"

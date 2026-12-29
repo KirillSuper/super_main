@@ -1,0 +1,13 @@
+name = "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.1-1.20.jar"
+filename = "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.1-1.20.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yclIRcrN/versions/Evb2YJf6/grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.1.jar"
+hash-format = "sha512"
+hash = "c1b8a5869774090a4373635a8e28f7dbc5455659fa78d0d100796479effc8250c2b4f56f8416781ae5948ce262bf7ac11c912bcca6b9bee3e029e396e58801e5"
+
+[update]
+[update.modrinth]
+mod-id = "yclIRcrN"
+version = "Evb2YJf6"

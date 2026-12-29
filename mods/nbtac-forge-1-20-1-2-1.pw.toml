@@ -1,0 +1,13 @@
+name = "NBTac-FORGE-1.20.1-2.1.jar"
+filename = "NBTac-FORGE-1.20.1-2.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/UR0ocuEt/versions/sJUj62SP/NBTac-FORGE-1.20.1-2.1.jar"
+hash-format = "sha512"
+hash = "d30f2b0a437953811ba26fcbbd97479c14f73f101eea6c55a03d667872c476351e120bae09260374a26d2d2dd1d53c090b041274d1da06f81d09a9c57e7b38b5"
+
+[update]
+[update.modrinth]
+mod-id = "UR0ocuEt"
+version = "sJUj62SP"

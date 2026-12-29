@@ -1,0 +1,13 @@
+name = "SpiderOverhaul-0.1.0-Forge-v1.20.jar"
+filename = "SpiderOverhaul-0.1.0-Forge-v1.20.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/jEnrr5I7/versions/fkCHaiuJ/SpiderOverhaul-0.1.0-Forge-v1.20.jar"
+hash-format = "sha512"
+hash = "3ceb898fb5b215f60ff7d38aa9c4730862b963d1d0d4ad52b84eb006e2051c5b3cb76ab851892633e5c29630c5246d0865b83b5032a4459eb8cf1f8fd0d91f51"
+
+[update]
+[update.modrinth]
+mod-id = "jEnrr5I7"
+version = "fkCHaiuJ"

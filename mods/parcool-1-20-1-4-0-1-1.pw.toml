@@ -1,0 +1,13 @@
+name = "ParCool-1.20.1-4.0.1.1.jar"
+filename = "ParCool-1.20.1-4.0.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Fsvx2bdR/versions/5dvUJxhR/ParCool-1.20.1-4.0.1.1.jar"
+hash-format = "sha512"
+hash = "7e6091a259ae6cb1ca5ddc02133a12280c1a06b7688be48b17412194735dd17d54d9b2093499128d83cd4ab20a5c2abde9756ef2ebd4937a5082e719fbb2c911"
+
+[update]
+[update.modrinth]
+mod-id = "Fsvx2bdR"
+version = "5dvUJxhR"

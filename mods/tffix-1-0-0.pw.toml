@@ -1,0 +1,13 @@
+name = "tffix-1.0.0.jar"
+filename = "tffix-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/PjrQ8piA/versions/OwKcX7u1/tffix-1.0.0.jar"
+hash-format = "sha512"
+hash = "4af2b54ca8cbbce76688456c040cc7fe120c934556b2d2624c61cb2af0d826051615d0c5e8683c80209e017ccc770c80dc61122bf9d317ab4c70768a4c2e7c8d"
+
+[update]
+[update.modrinth]
+mod-id = "PjrQ8piA"
+version = "OwKcX7u1"

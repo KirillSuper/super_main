@@ -1,0 +1,13 @@
+name = "minecraft-cursor-forge-3.11.3+1.20.1.jar"
+filename = "minecraft-cursor-forge-3.11.3+1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/o5fhgLeQ/versions/5RMxPPqg/minecraft-cursor-forge-3.11.3%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "bf9564e9c0d4fa0df8435d36410d258aafc840609db879485adc3d470103a348f2f71723773874872d3a3e53057e9f59669ebb57259de532b9379a545b474239"
+
+[update]
+[update.modrinth]
+mod-id = "o5fhgLeQ"
+version = "5RMxPPqg"

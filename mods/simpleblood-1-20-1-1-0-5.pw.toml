@@ -1,0 +1,13 @@
+name = "simpleblood-1.20.1-1.0.5.jar"
+filename = "simpleblood-1.20.1-1.0.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/l7Ddlxg5/versions/I9GCTZks/simpleblood-1.20.1-1.0.5.jar"
+hash-format = "sha512"
+hash = "feca8687db977a5ed37513d35c11a1c4d3608fa446f857b296a8d6d2294a26f9ead67056abcc6ef5d19ac063bbe82ffb53009acff8025083fd510d573f58f276"
+
+[update]
+[update.modrinth]
+mod-id = "l7Ddlxg5"
+version = "I9GCTZks"

@@ -1,0 +1,13 @@
+name = "bons_and_furious-1.1.0.1.jar"
+filename = "bons_and_furious-1.1.0.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/C0dP2Zqn/versions/RRxiLtlc/bons_and_furious-1.1.0.1.jar"
+hash-format = "sha512"
+hash = "28e98b13e7689345650e3e1aa2febb8b10dc370fc785d0ce46472bfbf726b8d21b750436a748233130c147d8f6efa3efeaa0c2fa6fede802dc17ac9cc2b810fc"
+
+[update]
+[update.modrinth]
+mod-id = "C0dP2Zqn"
+version = "RRxiLtlc"

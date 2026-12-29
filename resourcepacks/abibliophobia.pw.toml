@@ -1,0 +1,13 @@
+name = "Abibliophobia.zip"
+filename = "Abibliophobia.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/xESN0ccB/versions/IuBXQItU/Abibliophobia.zip"
+hash-format = "sha512"
+hash = "09525a6df7002defe1fccb82e99e0bb9daf738456d58d233b2ea144f682518dba8d4742e0d7109d641cb986bda03edf22bb74d65540c0fba1e750a94c4be7b22"
+
+[update]
+[update.modrinth]
+mod-id = "xESN0ccB"
+version = "IuBXQItU"

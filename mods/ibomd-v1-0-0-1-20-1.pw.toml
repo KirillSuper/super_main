@@ -1,0 +1,13 @@
+name = "IBOMD v1.0.0-1.20.1.jar"
+filename = "IBOMD v1.0.0-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/N5Xy3ON4/versions/JhlkvYEa/IBOMD%20v1.0.0-1.20.1.jar"
+hash-format = "sha512"
+hash = "879d123325f0e874837599fa64d931dcb3e964656d20a67184d9132cbfa2d78fbb70046394ff86f95f7a9009fa7a431e3068cded6666a0b36662c46fedc709fb"
+
+[update]
+[update.modrinth]
+mod-id = "N5Xy3ON4"
+version = "JhlkvYEa"

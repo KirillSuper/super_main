@@ -1,0 +1,13 @@
+name = "ApotheosisCuriosLang-1.2.zip"
+filename = "ApotheosisCuriosLang-1.2.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/acjwJhrm/versions/kXRMxIpn/ApotheosisCuriosLang-1.2.zip"
+hash-format = "sha512"
+hash = "ebe7c126e08d9ab9cebbdd1ef1131bc9f8b2d85e4f1f2c6a23134d754524d22a9bcb1951c82ac14445396abb8dcfcea6a7802d8a155466638df70ca7a9f40fdf"
+
+[update]
+[update.modrinth]
+mod-id = "acjwJhrm"
+version = "kXRMxIpn"

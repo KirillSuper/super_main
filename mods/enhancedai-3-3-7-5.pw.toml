@@ -1,0 +1,13 @@
+name = "enhancedai-3.3.7.5.jar"
+filename = "enhancedai-3.3.7.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/TDdoftI1/versions/FNZd08F4/enhancedai-3.3.7.5.jar"
+hash-format = "sha512"
+hash = "02d1f62d4e05f92fb3f7bbd18c195b66df7849f0cdf60baab51bdd2499783a9da4f151b2020e99dd0dd8cd83017425a14308fec1911b507af1a2a52eadd23b2d"
+
+[update]
+[update.modrinth]
+mod-id = "TDdoftI1"
+version = "FNZd08F4"

@@ -1,0 +1,13 @@
+name = "Fishing Rod 3D Reimagined.zip"
+filename = "Fishing Rod 3D Reimagined.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/S3OaBiL7/versions/I42XQVC7/Fishing%20Rod%203D%20Reimagined.zip"
+hash-format = "sha512"
+hash = "bf0027084d0dd0cfadf93e2a7ba163f7108a6bb4e7b2a74ef72050b53bcc1060574793c4443f613a4a4ba77e368412f49aec23080c632ee222cb2200eb6f452c"
+
+[update]
+[update.modrinth]
+mod-id = "S3OaBiL7"
+version = "I42XQVC7"

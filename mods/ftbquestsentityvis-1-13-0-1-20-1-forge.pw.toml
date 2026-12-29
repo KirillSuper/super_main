@@ -1,0 +1,13 @@
+name = "ftbquestsentityvis-1.13.0-1.20.1-forge.jar"
+filename = "ftbquestsentityvis-1.13.0-1.20.1-forge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/5yC9BlYm/versions/cdld7jds/ftbquestsentityvis-1.13.0-1.20.1-forge.jar"
+hash-format = "sha512"
+hash = "c6f543150a3a982b6581437c583943b1821c26f0771c5959909cf5636e66bb76453aba7abd0a32f4311194dfc330cf9a2e9f9cee91f9b96e370fbc69dbdd930e"
+
+[update]
+[update.modrinth]
+mod-id = "5yC9BlYm"
+version = "cdld7jds"

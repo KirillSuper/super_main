@@ -1,0 +1,13 @@
+name = "StylishEffects-v8.0.4-1.20.1-Forge.jar"
+filename = "StylishEffects-v8.0.4-1.20.1-Forge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/onDuQF5e/versions/TA60VTgL/StylishEffects-v8.0.4-1.20.1-Forge.jar"
+hash-format = "sha512"
+hash = "947698b7593bb4eecc80e3583d6429d669244fdf1a089d3b396e9e4935a7e540a6a9ce2002d6b70791f0b9d93b1ff1e4cacd6b365cf3890413ed7cc80fff3501"
+
+[update]
+[update.modrinth]
+mod-id = "onDuQF5e"
+version = "TA60VTgL"

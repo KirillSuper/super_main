@@ -1,0 +1,13 @@
+name = "hedges_bestiary-1.1.6-forge.jar"
+filename = "hedges_bestiary-1.1.6-forge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/CnMFlEHI/versions/c9ZdAuF0/hedges_bestiary-1.1.6-forge.jar"
+hash-format = "sha512"
+hash = "d46a7bd62a89f440f881f5d78558a866e93799d4272fbfe52f2e0e070ee31174b5552b98aec923903b431fee9720c9074250ba83342de8054b2105174b3aa9bd"
+
+[update]
+[update.modrinth]
+mod-id = "CnMFlEHI"
+version = "c9ZdAuF0"

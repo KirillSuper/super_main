@@ -1,0 +1,13 @@
+name = "selling_bin-1.4.3-FORGE-1.20.1.jar"
+filename = "selling_bin-1.4.3-FORGE-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/niDbB1Li/versions/nwMVjLFa/selling_bin-1.4.3-FORGE-1.20.1.jar"
+hash-format = "sha512"
+hash = "9f339d22d5bc7ef21b2c7659fa2f94869736fbc6b7999c8fe78f4d6943eaf00030e5e117f5f8498cb863b0b0eb422e34e788c50a4e60208e59cd8b8d91948f47"
+
+[update]
+[update.modrinth]
+mod-id = "niDbB1Li"
+version = "nwMVjLFa"

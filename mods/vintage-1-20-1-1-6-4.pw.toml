@@ -1,0 +1,13 @@
+name = "vintage-1.20.1-1.6.4.jar"
+filename = "vintage-1.20.1-1.6.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qVZh767G/versions/p4zDPwzI/vintage-1.20.1-1.6.4.jar"
+hash-format = "sha512"
+hash = "4d8e231df4cb97c78a92d5aa9b116499c99822c80c54b78c7fc7854a01a1828a17696b9b0a678b69dcfa08d6d92f9c9192ebbf2fbb2cca3593fc5f74e1029603"
+
+[update]
+[update.modrinth]
+mod-id = "qVZh767G"
+version = "p4zDPwzI"

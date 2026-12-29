@@ -1,0 +1,13 @@
+name = "legendarytabs-1.20.1-2.0.jar"
+filename = "legendarytabs-1.20.1-2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/RFvSp8uj/versions/8HM37BpJ/legendarytabs-1.20.1-2.0.jar"
+hash-format = "sha512"
+hash = "89414818c64f7bbe7f3edfc6a300fd42863e23d2d68a476b0e9a668bd07d3a835c80722c2a18604c321b6d5700e296186a4bba5dd5b90ccfedb7524405b26309"
+
+[update]
+[update.modrinth]
+mod-id = "RFvSp8uj"
+version = "8HM37BpJ"

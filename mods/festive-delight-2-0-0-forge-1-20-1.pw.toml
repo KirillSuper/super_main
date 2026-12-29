@@ -1,0 +1,13 @@
+name = "festive_delight-2.0.0-forge-1.20.1.jar"
+filename = "festive_delight-2.0.0-forge-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/AsUUCoXX/versions/4rjkNzGf/festive_delight-2.0.0-forge-1.20.1.jar"
+hash-format = "sha512"
+hash = "3885e78c12aa379d180a1b57c579f844f488f9c41bff7453e0dbf9cc115662ddba29d4b2ac893722d9b7295dc9d76b2377e06b09c44c99bd8b90fb91914f758c"
+
+[update]
+[update.modrinth]
+mod-id = "AsUUCoXX"
+version = "4rjkNzGf"

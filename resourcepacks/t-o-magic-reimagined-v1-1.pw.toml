@@ -1,0 +1,13 @@
+name = "T.O Magic Reimagined v1.1.zip"
+filename = "T.O Magic Reimagined v1.1.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/sqQegtJc/versions/yxrS4rqv/T.O%20Magic%20Reimagined%20v1.1.zip"
+hash-format = "sha512"
+hash = "ce33eac4ea5b788e86d976bbd46eb9605aa990952441e55e8b571371109b82e76e440c0fb87640a89e0009709d7193c04f73af010a0eee17baddaa4ba28d8969"
+
+[update]
+[update.modrinth]
+mod-id = "sqQegtJc"
+version = "yxrS4rqv"

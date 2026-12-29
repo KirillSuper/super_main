@@ -1,0 +1,13 @@
+name = "ancient_remnants-1.5.2+1.20.1-forge.jar"
+filename = "ancient_remnants-1.5.2+1.20.1-forge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qYtXvlBc/versions/r3G6hu9a/ancient_remnants-1.5.2%2B1.20.1-forge.jar"
+hash-format = "sha512"
+hash = "4938a656d64dd930f4cc5329b7e8f70e4975b1431df04a2e2313e9bcebefb9c451f1042c2935c28ba0023b9ebe0241c7d9e39dbbd67681b1bd2365c4804c5ebf"
+
+[update]
+[update.modrinth]
+mod-id = "qYtXvlBc"
+version = "r3G6hu9a"

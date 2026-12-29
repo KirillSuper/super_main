@@ -1,0 +1,13 @@
+name = "illagerrevolutionmod-1.5.1.jar"
+filename = "illagerrevolutionmod-1.5.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/H1wYX09T/versions/vjKYz5Cf/illagerrevolutionmod-1.5.1.jar"
+hash-format = "sha512"
+hash = "9e763c2b965e6335a009f9832f2125a7d7478aaf26927eb5e64c20ad1ea6991f4b61e210db54b705d3298c5be76701db9418afa963de7c3d41a9f4564d7aac16"
+
+[update]
+[update.modrinth]
+mod-id = "H1wYX09T"
+version = "vjKYz5Cf"

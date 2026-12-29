@@ -1,0 +1,13 @@
+name = "rsls-forge-mc1.20.1-1.2.3.jar"
+filename = "rsls-forge-mc1.20.1-1.2.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/SKW62Pht/versions/pPRzVVV7/rsls-forge-mc1.20.1-1.2.3.jar"
+hash-format = "sha512"
+hash = "b3a1c0a12c6421d109867426135baa72554ec30649bf2ac8e93452bdd8fefa9de7289f4a3f8ead152d7fd9d2923eac0e6f91da30ba3e3a790e8ba5402a93b9f5"
+
+[update]
+[update.modrinth]
+mod-id = "SKW62Pht"
+version = "pPRzVVV7"

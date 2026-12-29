@@ -1,0 +1,13 @@
+name = "astemirlib_re-1.20.1-forge-1.5.1-SNAPSHOT.jar"
+filename = "astemirlib_re-1.20.1-forge-1.5.1-SNAPSHOT.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/xMZpvyiF/versions/JeJkGFLs/astemirlib_re-1.20.1-forge-1.5.1-SNAPSHOT.jar"
+hash-format = "sha512"
+hash = "d9b9fc02dafbc9b30064e273460b1d25f7d9620842c26dc1e5b6c1ef969ccd0ece1ec24808047e6bc335af8a5d6a19ef8bd564d9584f14daf1be9792d86387b3"
+
+[update]
+[update.modrinth]
+mod-id = "xMZpvyiF"
+version = "JeJkGFLs"

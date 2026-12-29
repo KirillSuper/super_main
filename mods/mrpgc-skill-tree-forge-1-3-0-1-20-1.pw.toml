@@ -1,0 +1,13 @@
+name = "mrpgc_skill_tree-forge-1.3.0+1.20.1.jar"
+filename = "mrpgc_skill_tree-forge-1.3.0+1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3OYmNUDq/versions/uYOcCMMv/mrpgc_skill_tree-forge-1.3.0%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "1cb0d8139cf36fcb8e8fd4d30073d626df9b88fb8ed3f1ec3980aec5dff35f8450b4b9fe4a967783a5061148961cb1da389b60320d35af4271d1fb818169a2db"
+
+[update]
+[update.modrinth]
+mod-id = "3OYmNUDq"
+version = "uYOcCMMv"

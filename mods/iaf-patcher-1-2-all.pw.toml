@@ -1,0 +1,13 @@
+name = "iaf_patcher-1.2-all.jar"
+filename = "iaf_patcher-1.2-all.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/5ajMogiG/versions/rEsbOc7b/iaf_patcher-1.2-all.jar"
+hash-format = "sha512"
+hash = "9297fa5aa262c670f186e3a042beb70fc75c51cd5506bf8caccaf0ffe938b82fec61c63268655d95a0a3410d077930f6dd845fa4499ec51a0455b7d5e70993ac"
+
+[update]
+[update.modrinth]
+mod-id = "5ajMogiG"
+version = "rEsbOc7b"

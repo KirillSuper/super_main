@@ -1,0 +1,13 @@
+name = "vag-1.0.0-1.20.1.jar"
+filename = "vag-1.0.0-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hlrsvS5J/versions/EiHlKnRz/vag-1.0.0-1.20.1.jar"
+hash-format = "sha512"
+hash = "a5f69c5cca0d0bfc5ffb995d145462bcd3765ee090ca04164bc6d8d11dfdfc5cdecf817529db839a806090e170a712abe067abce1a7295235715ba9a0d5aab16"
+
+[update]
+[update.modrinth]
+mod-id = "hlrsvS5J"
+version = "EiHlKnRz"

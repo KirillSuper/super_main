@@ -1,0 +1,13 @@
+name = "UD - Hotbar add-on 1.16-1.20.1.zip"
+filename = "UD - Hotbar add-on 1.16-1.20.1.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/q7RxqAgg/versions/s8QxHqD0/UD%20-%20Hotbar%20add-on%201.16-1.20.1.zip"
+hash-format = "sha512"
+hash = "c1fe5caf4c6aa97a518b9cb6a56ddfc024bcf4628ff0a405bb990d09303dffe54d03f8578f2debd79dc11189b20cb8c457bc8a79140d80a41c6adbb663581709"
+
+[update]
+[update.modrinth]
+mod-id = "q7RxqAgg"
+version = "s8QxHqD0"

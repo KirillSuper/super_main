@@ -1,0 +1,13 @@
+name = "chloride-FORGE-mc1.20.1-v2.0.0.jar"
+filename = "chloride-FORGE-mc1.20.1-v2.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yD9qW65f/versions/nYnYvk6H/chloride-FORGE-mc1.20.1-v2.0.0.jar"
+hash-format = "sha512"
+hash = "9127b384defb86b40ec35446dbf98fa684adabb5eb44ac735778430e7b734edb9c6b43190429ae14e65b3bae05d872a6b92eee2f77e23cbebd7d8838d4be8f36"
+
+[update]
+[update.modrinth]
+mod-id = "yD9qW65f"
+version = "nYnYvk6H"

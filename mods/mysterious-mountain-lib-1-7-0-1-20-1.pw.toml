@@ -1,0 +1,13 @@
+name = "mysterious_mountain_lib-1.7.0-1.20.1.jar"
+filename = "mysterious_mountain_lib-1.7.0-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ntMyNH8c/versions/XkHBE04V/mysterious_mountain_lib-1.7.0-1.20.1.jar"
+hash-format = "sha512"
+hash = "1033dbe4c8d9f168a60c9d280406a41dd1fe50a8a7db6b6f92b0ef0dcb17f1521d0b2b298e7b3039056cec547d1d5579ef9ab7908de4908aec55db917379a2b9"
+
+[update]
+[update.modrinth]
+mod-id = "ntMyNH8c"
+version = "XkHBE04V"

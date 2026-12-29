@@ -1,0 +1,13 @@
+name = "darkdoppelganger-10.0.0-1.20.1.jar"
+filename = "darkdoppelganger-10.0.0-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/2vzHL83v/versions/V98szR7Y/darkdoppelganger-10.0.0-1.20.1.jar"
+hash-format = "sha512"
+hash = "6992aeb8d9e7683f8011a6ea4aab1462dad3b19aac39401c0803ad891080cec3e6e536cd14088e6b279b77162d9fc2304133faff349a88462add21fd59219485"
+
+[update]
+[update.modrinth]
+mod-id = "2vzHL83v"
+version = "V98szR7Y"

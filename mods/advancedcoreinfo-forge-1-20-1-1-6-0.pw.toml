@@ -1,0 +1,13 @@
+name = "AdvancedCoreInfo-forge-1.20.1-1.6.0.jar"
+filename = "AdvancedCoreInfo-forge-1.20.1-1.6.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BaR4ijFC/versions/X9cyUFuf/AdvancedCoreInfo-forge-1.20.1-1.6.0.jar"
+hash-format = "sha512"
+hash = "d953713d06c74918d118655cc7030cdcd914c566fbf1f09770a28ae9ba1c02fcb3601d6c0b30b5ed6467b7732f631b1ad50012b613de0fe69924ce8c565ae6fc"
+
+[update]
+[update.modrinth]
+mod-id = "BaR4ijFC"
+version = "X9cyUFuf"

@@ -1,0 +1,13 @@
+name = "SimpleCustomEarlyLoading-2.2-forge.jar"
+filename = "SimpleCustomEarlyLoading-2.2-forge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Bi8o4aLw/versions/Un816pXM/SimpleCustomEarlyLoading-2.2-forge.jar"
+hash-format = "sha512"
+hash = "0623e5c70eaa09fef93d72afbb860d8ac356d652c3a80f866a3c88bfd5f8866f89f12615da520b04d1a15a168a9553c77106e9df410213abf980d4b4a9becd69"
+
+[update]
+[update.modrinth]
+mod-id = "Bi8o4aLw"
+version = "Un816pXM"

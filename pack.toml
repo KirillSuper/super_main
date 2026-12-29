@@ -1,0 +1,13 @@
+name = "Superior 2.0.2 Muhoed"
+author = "Muhoed"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "850286b06491e5d892075c41b94f6460ce5028cd730585dbfd59b99e08f6de0a"
+
+[versions]
+forge = "47.4.29"
+minecraft = "1.20.1"

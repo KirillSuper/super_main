@@ -1,0 +1,13 @@
+name = "ShivaKlans' animated textures.zip"
+filename = "ShivaKlans' animated textures.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Ccjrt9Xj/versions/QLgu7PoA/ShivaKlans%27%20animated%20textures.zip"
+hash-format = "sha512"
+hash = "ab79c7faa1fe7ec551c817394c94601e782f5458e9ef3af4e7a9b7ebdcc345bc99410df2a3a1b871260c7315b01d2675a7c2fa9dddfe19cffdede19baeb99e65"
+
+[update]
+[update.modrinth]
+mod-id = "Ccjrt9Xj"
+version = "QLgu7PoA"

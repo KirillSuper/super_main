@@ -1,0 +1,13 @@
+name = "mostarrowsinfinityfix-1.1-forge-mc1.20.jar"
+filename = "mostarrowsinfinityfix-1.1-forge-mc1.20.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1FHXG6Dv/versions/I28r8XP4/mostarrowsinfinityfix-1.1-forge-mc1.20.jar"
+hash-format = "sha512"
+hash = "739f70f13bb0377956cdd6ef378dbddde8157d015003d3bffd16687b0f193320315c46896862e9e9092672b9a627f60169621e0d7725421da518e87e6e33db49"
+
+[update]
+[update.modrinth]
+mod-id = "1FHXG6Dv"
+version = "I28r8XP4"

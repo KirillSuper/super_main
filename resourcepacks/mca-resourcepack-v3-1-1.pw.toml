@@ -1,0 +1,13 @@
+name = "MCA_resourcepack-V3.1.1.zip"
+filename = "MCA_resourcepack-V3.1.1.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/LNkOO2Ya/versions/eFz7VG3i/MCA_resourcepack-V3.1.1.zip"
+hash-format = "sha512"
+hash = "403cb127bb6aba46091978218df66870722baeea7cb86328ffd4f936ae18c440dd78f11cb983ef8d54c61246d6cc5f085c907bff7b7b4db8114371ae97b297c7"
+
+[update]
+[update.modrinth]
+mod-id = "LNkOO2Ya"
+version = "eFz7VG3i"

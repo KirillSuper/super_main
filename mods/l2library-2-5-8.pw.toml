@@ -1,0 +1,13 @@
+name = "l2library-2.5.8.jar"
+filename = "l2library-2.5.8.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/4Vh3BQ3F/versions/YAcKaSOm/l2library-2.5.8.jar"
+hash-format = "sha512"
+hash = "2311fc390cb73c18e59cc92f1f92c2cb1c0b5103c5360597166b0e852f8bbe286737dfb3b977d25dc51cc88b268065950f13f2818b466124aba31fdf8cd7235a"
+
+[update]
+[update.modrinth]
+mod-id = "4Vh3BQ3F"
+version = "YAcKaSOm"

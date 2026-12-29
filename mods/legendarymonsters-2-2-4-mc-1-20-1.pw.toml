@@ -1,0 +1,13 @@
+name = "legendarymonsters-2.2.4 MC 1.20.1.jar"
+filename = "legendarymonsters-2.2.4 MC 1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9d9Bkqva/versions/IznH3qje/legendarymonsters-2.2.4%20MC%201.20.1.jar"
+hash-format = "sha512"
+hash = "4556c2ca3893a35d7beaf41ea0d387d0621bba1241724a87006fb63a5bc2fd75bb2594f228c47f1af77018f7f7a3c303130888b641a54cd5adee539bf696841d"
+
+[update]
+[update.modrinth]
+mod-id = "9d9Bkqva"
+version = "IznH3qje"

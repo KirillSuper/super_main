@@ -1,0 +1,13 @@
+name = "SBMC-1.20.1-3.8.zip"
+filename = "SBMC-1.20.1-3.8.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/dJ0i9p1N/versions/1akVc1vX/SBMC-1.20.1-3.8.zip"
+hash-format = "sha512"
+hash = "5cf4f0009abbf4add46736c2b682762180aae8daa3ca026245d1eeff3dc06c166368980c68f3de851a3f815e9fbba61a561df0c97c4a76cdd971ccced1634d58"
+
+[update]
+[update.modrinth]
+mod-id = "dJ0i9p1N"
+version = "1akVc1vX"

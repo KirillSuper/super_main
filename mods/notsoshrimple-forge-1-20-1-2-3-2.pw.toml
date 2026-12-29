@@ -1,0 +1,13 @@
+name = "notsoshrimple-forge-1.20.1-2.3.2.jar"
+filename = "notsoshrimple-forge-1.20.1-2.3.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/4XgIMgL4/versions/7hLtozBJ/notsoshrimple-forge-1.20.1-2.3.2.jar"
+hash-format = "sha512"
+hash = "b4e63f1d3ef3157bc62282e61e858ba2d3ee18e3d35999e511a8fa6fd59b48a67150f8273bb52509661a2bb9ff7cd4117acafa07b7b1d41071f97594d4912780"
+
+[update]
+[update.modrinth]
+mod-id = "4XgIMgL4"
+version = "7hLtozBJ"

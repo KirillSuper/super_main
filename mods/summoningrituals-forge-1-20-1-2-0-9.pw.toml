@@ -1,0 +1,13 @@
+name = "summoningrituals-forge-1.20.1-2.0.9.jar"
+filename = "summoningrituals-forge-1.20.1-2.0.9.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/19smZ71v/versions/onR21RXD/summoningrituals-forge-1.20.1-2.0.9.jar"
+hash-format = "sha512"
+hash = "f6d43ff4b6747e824b105335e15fb2cdf44267388f62bf395a618f64cbd1e0697ad8634c33356717f5746dcccd7bae11d708b8342061298662fa81cedbc25c85"
+
+[update]
+[update.modrinth]
+mod-id = "19smZ71v"
+version = "onR21RXD"

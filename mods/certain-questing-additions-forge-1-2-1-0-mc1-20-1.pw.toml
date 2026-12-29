@@ -1,0 +1,13 @@
+name = "certain_questing_additions-forge-1.2.1.0-mc1.20.1.jar"
+filename = "certain_questing_additions-forge-1.2.1.0-mc1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/5BPpCYUe/versions/bvlawRMr/certain_questing_additions-forge-1.2.1.0%2Bmc1.20.1.jar"
+hash-format = "sha512"
+hash = "e1f4a06ba78274ab6fed6e27255b9666c6a359e413f475896f609a97e7b1bfe706c5c53a403708d3f7a8db9b940b623e40e66dd4d0ae1ec83d94b8a5e481e95a"
+
+[update]
+[update.modrinth]
+mod-id = "5BPpCYUe"
+version = "bvlawRMr"

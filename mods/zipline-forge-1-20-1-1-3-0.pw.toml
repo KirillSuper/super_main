@@ -1,0 +1,13 @@
+name = "zipline-forge-1.20.1-1.3.0.jar"
+filename = "zipline-forge-1.20.1-1.3.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/C1MoWQlb/versions/AZLF926r/zipline-forge-1.20.1-1.3.0.jar"
+hash-format = "sha512"
+hash = "7f3922311ce3ab06f29570439df7c388e1704ac48f94eb08a41ea0dc4b3ab235b6bc3f98debb81600cf273514aabbd8c75e3f1f83b8a492fda356e5ba18554b1"
+
+[update]
+[update.modrinth]
+mod-id = "C1MoWQlb"
+version = "AZLF926r"

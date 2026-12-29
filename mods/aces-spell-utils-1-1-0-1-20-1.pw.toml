@@ -1,0 +1,13 @@
+name = "aces_spell_utils-1.1.0-1.20.1.jar"
+filename = "aces_spell_utils-1.1.0-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7Jy4rK9m/versions/1UVDd67n/aces_spell_utils-1.1.0-1.20.1.jar"
+hash-format = "sha512"
+hash = "c391e4f06156291a8db3239c062cc4bb64c6c3e30da7034dea32528b349a5c7e845041bbfa08ffdcee4e9ce2da8d2b60a1b7daf862c6aa1035fc04999a94629a"
+
+[update]
+[update.modrinth]
+mod-id = "7Jy4rK9m"
+version = "1UVDd67n"

@@ -1,0 +1,13 @@
+name = "ubesdelight-forge-1.20.1-0.4.15.jar"
+filename = "ubesdelight-forge-1.20.1-0.4.15.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/PYjpoAys/versions/FOEkFTgl/ubesdelight-forge-1.20.1-0.4.15.jar"
+hash-format = "sha512"
+hash = "585adb0a63de8649519383bc09b0bfe962166479a360cfde1420459865625f20a9d37e852848dfc355e1071a7a9ff6f361d6583f8a4778702315496342e265c5"
+
+[update]
+[update.modrinth]
+mod-id = "PYjpoAys"
+version = "FOEkFTgl"

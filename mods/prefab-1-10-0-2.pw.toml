@@ -1,0 +1,13 @@
+name = "prefab-1.10.0.2.jar"
+filename = "prefab-1.10.0.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pTJ1ZloG/versions/KBaiAoAd/prefab-1.10.0.2.jar"
+hash-format = "sha512"
+hash = "855ceebb25f5cf7e0833c700345eec3f8df3ce357593b1329240a5ae011d08e1bd414df8ef0b7376ff2f097bea0b790dad57dc467df838ddea4a20908798d44e"
+
+[update]
+[update.modrinth]
+mod-id = "pTJ1ZloG"
+version = "KBaiAoAd"
