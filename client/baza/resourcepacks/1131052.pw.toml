@@ -1,0 +1,13 @@
+name = "GrappleRetextured3D_1.20.1_v1.zip"
+filename = "GrappleRetextured3D_1.20.1_v1.zip"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8d6e81abe4a25d84637528f0a4f4644b78a7a37d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5858959
+project-id = 1131052

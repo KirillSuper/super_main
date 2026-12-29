@@ -1,0 +1,13 @@
+name = "superior_quests-forge-1201-0.1.2.jar"
+filename = "superior_quests-forge-1201-0.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "97f6a4bd834c6489cde9c16902e40f3c9aca3956"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10206646
+project-id = 1521732

@@ -1,0 +1,13 @@
+name = "superior_tweaks-0.2.8.jar"
+filename = "superior_tweaks-0.2.8.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d32f095b2c8575909bbba8b9e074144cd15b7450"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10398725
+project-id = 1521153

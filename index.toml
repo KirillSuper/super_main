@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "after-update.ps1"
-hash = "6636ea6c450ae924ab8167ebe6a7c6f419048b4cdae31c1032f125763f181bd3"
+hash = "4c9aedfe1ae597cdf8651fb407de75ddaa54b106aeb636ca750356be357c146e"
 
 [[files]]
 file = "datapacks/Superior-RU-2.0.2.zip"
@@ -1760,3 +1760,11 @@ metafile = true
 file = "shaderpacks/photon-v1-3b.pw.toml"
 hash = "2b6ad2c1e98c69f23ba4361ce378efc158cd1fb032309f7156d8ae73eea47d01"
 metafile = true
+
+[[files]]
+file = "grafika.ps1"
+hash = "4d2b4aa3b3509ccdee55e4c1837badb97264d74eb32e121117f1a5026ab28e6c"
+
+[[files]]
+file = "GRAFIKA.bat"
+hash = "dac6ba3da565f6d964cfce832423b3a83b278b996147241d307cf1e40100bfb6"

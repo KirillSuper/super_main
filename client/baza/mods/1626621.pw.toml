@@ -1,0 +1,13 @@
+name = "legendary_delicacies-1.1.0.jar"
+filename = "legendary_delicacies-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "40255dcce0b4a70400dba24556240ef7c7fee6d3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9213650
+project-id = 1626621

@@ -1,0 +1,13 @@
+name = "slashh-2.8-all.jar"
+filename = "slashh-2.8-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e93241098f2fcb02b418983a394b6c464af40745"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9248324
+project-id = 1621744

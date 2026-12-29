@@ -1,0 +1,13 @@
+name = "MandalasGUI_AddOn+DarkModded_V7.1.zip"
+filename = "MandalasGUI_AddOn+DarkModded_V7.1.zip"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "60f7bfeb081b3799876647bf939ce16a15a98801"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8611963
+project-id = 969681

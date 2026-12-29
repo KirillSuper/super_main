@@ -1,0 +1,13 @@
+name = "simplyentityequipment-forge-0.1.0-1.20.1.jar"
+filename = "simplyentityequipment-forge-0.1.0-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "acd601bbb8d556c84c9570d7b00126e302aa1ab1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8715521
+project-id = 1643238

@@ -6,7 +6,7 @@ function Say($s,$c='Gray'){ Write-Host $s -ForegroundColor $c }
 function Get-Entry($mc,$launcher,$base,$dir){
   if(-not (Test-Path -LiteralPath "$mc\mods") -or (Test-Path -LiteralPath "$mc\server.properties")){ return }
   if(-not (Get-ChildItem -LiteralPath "$mc\mods" -Filter 'superior_lib*.jar' -EA 0)){ return }
-  $mc=(Get-Item -LiteralPath $mc -Force).FullName; $up=Split-Path $mc; $leaf=Split-Path $mc -Leaf; $kind='plain'; $path=$mc
+  $mc=(Get-Item -LiteralPath $mc -Force).FullName; $up=Split-Path $mc; if(Test-Path -LiteralPath "$up\.sup-novaya"){ return }; $leaf=Split-Path $mc -Leaf; $kind='plain'; $path=$mc
   if($leaf -in 'minecraft','.minecraft' -and (Test-Path -LiteralPath "$up\instance.cfg")){ $kind='prism'; $path=$up; if(-not $dir){ $dir=Split-Path $up; $base=Split-Path $dir } }
   elseif((Test-Path -LiteralPath "$mc\instance.json") -and [regex]::IsMatch([IO.File]::ReadAllText("$mc\instance.json"),'"launcher"\s*:\s*\{')){ $kind='atl'; $launcher='ATLauncher' }
   elseif($leaf -eq 'instance' -or $leaf -in 'minecraft','.minecraft' -and (Test-Path -LiteralPath "$up\instance.json")){ $path=$up }
@@ -16,12 +16,15 @@ function Get-Entry($mc,$launcher,$base,$dir){
 function Get-Under($dir,$launcher,$base){
   if(Test-Path -LiteralPath $dir){ foreach($d in Get-ChildItem -LiteralPath $dir -Directory -EA 0){ foreach($s in '','\minecraft','\.minecraft','\instance'){ Get-Entry ($d.FullName+$s) $launcher $base $dir } } }
 }
+function Get-InstDir($b){
+    $dir="$b\instances"
+    foreach($c in 'freesmlauncher.cfg','prismlauncher.cfg','polymc.cfg','multimc.cfg'){ if(Test-Path -LiteralPath "$b\$c"){ $m=[regex]::Match([IO.File]::ReadAllText("$b\$c"),'(?m)^InstanceDir=(.+?)\r?$'); if($m.Success){ $v=$m.Groups[1].Value.Trim('"').Replace('\\','\').Replace('/','\'); if([IO.Path]::IsPathRooted($v)){ $dir=$v } else { $dir="$b\$v" } } } }
+    $dir
+}
 function Get-Known {
   $prism=@(if($T){ $T } else { foreach($n in 'FreesmLauncher','PrismLauncher','PolyMC','MultiMC'){ "$app\$n" } })
   foreach($b in $prism){ if(Test-Path -LiteralPath $b){
-    $dir="$b\instances"
-    foreach($c in 'freesmlauncher.cfg','prismlauncher.cfg','polymc.cfg','multimc.cfg'){ if(Test-Path -LiteralPath "$b\$c"){ $m=[regex]::Match([IO.File]::ReadAllText("$b\$c"),'(?m)^InstanceDir=(.+?)\r?$'); if($m.Success){ $v=$m.Groups[1].Value.Trim('"').Replace('\\','\').Replace('/','\'); if([IO.Path]::IsPathRooted($v)){ $dir=$v } else { $dir="$b\$v" } } } }
-    Get-Under $dir (Split-Path $b -Leaf) $b } }
+    Get-Under (Get-InstDir $b) (Split-Path $b -Leaf) $b } }
   Get-Under "$app\ModrinthApp\profiles" 'Modrinth'
   Get-Under "$app\com.modrinth.theseus\profiles" 'Modrinth'
   Get-Under "$usr\curseforge\minecraft\Instances" 'CurseForge'
@@ -72,26 +75,120 @@ function Get-Doubles($mods){
     $m=[regex]::Match($x,'(?s)\[\[mods\]\].*?modId\s*=\s*["'']([^"'']+)'); if($m.Success){ $id=$m.Groups[1].Value; if(-not $ids[$id]){ $ids[$id]=@() }; $ids[$id]+=$j.Name } } } finally { $z.Dispose() } } catch {} }
   $ids.GetEnumerator() | ? { $_.Value.Count -gt 1 }
 }
+function Get-Zip {
+  $dirs=@($env:SUP_ZIP,(Get-Location).Path,"$usr\Downloads","$usr\Desktop","$usr\OneDrive\Desktop") | ? { $_ }
+  foreach($d in $dirs){ foreach($f in @(Get-ChildItem -LiteralPath $d -Filter '*uperior*.zip' -File -EA 0)){ if(Test-Zip $f.FullName){ return $f.FullName } } }
+  while(-not $T){ $p=(Read-Host 'Перетащи сюда файл Superior-v2.0.2.zip и нажми Enter, или просто Enter для выхода').Trim(' "'); if(-not $p){ break }; if((Test-Path -LiteralPath $p) -and (Test-Zip $p)){ return $p }; Say 'Это не Superior 2.0.2.' Yellow }
+  throw 'Нужен файл Superior-v2.0.2.zip. Положи его рядом с батником и запусти снова.'
+}
+function Test-Zip($f){
+  Add-Type -A System.IO.Compression.FileSystem
+  try{ $z=[IO.Compression.ZipFile]::OpenRead($f); try{ $e=$z.GetEntry('manifest.json'); if(-not $e){ return $false }; $r=New-Object IO.StreamReader $e.Open(); $m=$r.ReadToEnd() | ConvertFrom-Json; $r.Close(); return ($m.name -eq 'Superior' -and $m.version -match '2\.0\.2') } finally { $z.Dispose() } }catch{ return $false }
+}
+function Expand-Base($zip,$mc){
+  $z=[IO.Compression.ZipFile]::OpenRead($zip); $root=[IO.Path]::GetFullPath($mc)
+  try{ foreach($e in $z.Entries){ if(-not $e.Name -or -not $e.FullName.StartsWith('overrides/')){ continue }
+    $o=[IO.Path]::GetFullPath("$root\"+$e.FullName.Substring(10).Replace('/','\')); if(-not $o.StartsWith("$root\")){ continue }
+    [void][IO.Directory]::CreateDirectory((Split-Path $o)); [IO.Compression.ZipFileExtensions]::ExtractToFile($e,$o,$true) } } finally { $z.Dispose() }
+}
+function Get-Java17($to){
+  if(Test-Path -LiteralPath $to){ $j=Get-ChildItem -LiteralPath $to -Recurse -Filter java.exe -EA 0 | select -First 1 -Expand FullName; if($j){ return $j } }
+  Say 'Качаю Java 17 (около 45 МБ, официальная сборка Eclipse Temurin).'; [void][IO.Directory]::CreateDirectory($to)
+  (New-Object Net.WebClient).DownloadFile('https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jre/hotspot/normal/eclipse',"$to\java.zip")
+  [IO.Compression.ZipFile]::ExtractToDirectory("$to\java.zip",$to); [IO.File]::Delete("$to\java.zip")
+  Get-ChildItem -LiteralPath $to -Recurse -Filter java.exe | select -First 1 -Expand FullName
+}
+# Эти моды авторы разрешают качать только со своей страницы: берём из уже стоящей сборки или из Загрузок
+function Get-Manual($mc){
+  $wc=New-Object Net.WebClient; $wc.Encoding=[Text.Encoding]::UTF8
+  $all=@($wc.DownloadString("$repo/client/baza/ruchnye.txt") -split "`n" | ? { $_.Trim() } | % { $a=$_.Trim() -split "`t"; [pscustomobject]@{Dir=$a[0];Name=$a[1];Sha=$a[2];Size=[long]$a[3];Url=$a[4]} })
+  $from=@(@(Get-Known) | % { "$($_.Mc)\mods"; "$($_.Mc)\resourcepacks" }) + @((Get-Location).Path,"$((Get-Location).Path)\mody","$usr\Downloads")
+  $look={ foreach($d in $from){ if(-not (Test-Path -LiteralPath $d)){ continue }; foreach($f in Get-ChildItem -LiteralPath $d -File -EA 0){ foreach($m in @($left | ? Size -eq $f.Length)){ try{ if((Get-FileHash -LiteralPath $f.FullName -Algorithm SHA1).Hash -eq $m.Sha){ [void][IO.Directory]::CreateDirectory("$mc\$($m.Dir)"); Copy-Item -LiteralPath $f.FullName "$mc\$($m.Dir)\$($m.Name)" -Force } }catch{} } } } }
+  $miss={ @($all | ? { $p="$mc\$($_.Dir)\$($_.Name)"; -not (Test-Path -LiteralPath $p) -or (Get-Item -LiteralPath $p).Length -ne $_.Size }) }
+  $left=@(& $miss); if($left.Count){ & $look; $left=@(& $miss) }
+  if(-not $left.Count){ return }
+  if($T){ throw "Не хватает $($left.Count) модов." }
+  Say "Осталось $($left.Count) модов, которые авторы отдают только со своих страниц CurseForge." Yellow
+  Say 'Сейчас будут открываться страницы в браузере, скачивание там начинается само. Файлы заберу из Загрузок. Если браузер спросит, разреши скачивать несколько файлов.' Yellow
+  [void](Read-Host 'Нажми Enter, чтобы открыть первые')
+  while($left.Count){
+    $part=@($left | select -First 6); $part | % { Start-Process $_.Url; Start-Sleep -Milliseconds 700 }; $end=(Get-Date).AddMinutes(3)
+    do{ Start-Sleep 3; & $look; $left=@(& $miss); Write-Host "`r  осталось $($left.Count)   " -NoNewline }while((Get-Date) -lt $end -and @($part | ? { $left -contains $_ }).Count)
+    Write-Host ''; $bad=@($part | ? { $left -contains $_ })
+    if($bad.Count){ Say 'Эти ещё не скачались:' Yellow; $bad | % { Say "  $($_.Name)  $($_.Url)" }; if((Read-Host 'Enter: открыть их снова, 0: выйти (при следующем запуске продолжу)') -eq '0'){ throw 'Остановлено. Запусти батник снова, скачанное не потеряется.' } }
+  }
+}
+function New-Superior {
+  $can=@()
+  foreach($n in 'FreesmLauncher','PrismLauncher','PolyMC','MultiMC'){ if(Test-Path -LiteralPath "$app\$n"){ $can+=[pscustomobject]@{Name=$n;Kind='prism';Base="$app\$n"} } }
+  foreach($n in 'ModrinthApp','com.modrinth.theseus'){ if((Test-Path -LiteralPath "$app\$n") -and -not ($can | ? Name -eq 'Modrinth')){ $can+=[pscustomobject]@{Name='Modrinth';Kind='mrpack';Base="$app\$n"} } }
+  if(Test-Path -LiteralPath "$app\ATLauncher"){ $can+=[pscustomobject]@{Name='ATLauncher';Kind='mrpack';Base="$app\ATLauncher"} }
+  if(Test-Path -LiteralPath "$usr\curseforge"){ $can+=[pscustomobject]@{Name='CurseForge';Kind='curse';Base="$usr\curseforge"} }
+  if(-not $can.Count){ throw 'Не нашёл лаунчер, в который можно поставить сборку. Поставь Prism Launcher (prismlauncher.org), открой его один раз, войди в аккаунт и запусти этот батник снова.' }
+  $l=$can[0]
+  if($env:SUP_LAUNCH){ $l=@($can | ? Name -eq $env:SUP_LAUNCH)[0] }
+  elseif($can.Count -gt 1){ Say 'В какой лаунчер ставить?'; for($i=0;$i -lt $can.Count;$i++){ Say "  $($i+1). $($can[$i].Name)" }; $n=0; while($n -lt 1 -or $n -gt $can.Count){ [void][int]::TryParse((Read-Host 'Номер'),[ref]$n) }; $l=$can[$n-1] }
+  Say "Ставлю с нуля: $($l.Name)" Green
+  $zip=Get-Zip; Say "Основа: $zip"
+  if($l.Kind -eq 'curse'){
+    Say 'CurseForge сам ставит эту сборку целиком:' Yellow; Say '  1. CurseForge, Minecraft, Create Custom Profile, внизу Import.'; Say "  2. Выбери файл $zip и дождись конца."; Say '  3. Запусти этот батник ещё раз, он добавит наши моды и настройки.'; return }
+  if($l.Kind -eq 'prism'){
+    $dir=Get-InstDir $l.Base; $path="$dir\$newName"; $mc="$path\minecraft"; $jdir="$($l.Base)\java\superior-17"
+  } else { $path="$usr\Superior-ustanovka"; $mc="$path\sborka"; $jdir="$path\java" }
+  if((Test-Path -LiteralPath $path) -and -not (Test-Path -LiteralPath "$path\.sup-novaya")){ throw "Папка $path уже есть. Переименуй её и запусти снова." }
+  [void][IO.Directory]::CreateDirectory($mc); Test-Space $path 5GB; [IO.File]::WriteAllText("$path\.sup-novaya",'')
+  Say '[1/4] Распаковываю основу.'; Expand-Base $zip $mc; [IO.File]::Delete("$mc\.superior-git")
+  $java=Get-Java17 $jdir
+  Say '[2/4] Качаю моды основы, это несколько минут.'
+  $boot="$mc\packwiz-installer-bootstrap.jar"; (New-Object Net.WebClient).DownloadFile("$repo/client/packwiz-installer-bootstrap.jar",$boot)
+  $good=$false; $log="$mc\ustanovka.log"
+  for($try=1;$try -le 4 -and -not $good;$try++){
+    if($try -gt 1){ Say "  сеть подвела, пробую ещё раз ($try из 4)" Yellow }
+    Push-Location -LiteralPath $mc; $ErrorActionPreference='Continue'
+    try{ & $java -jar packwiz-installer-bootstrap.jar -g -s client --meta-file packwiz-baza.json "$repo/client/baza/pack.toml" 2>&1 | % { $s="$_"; [IO.File]::AppendAllText($log,"$s`r`n"); if($s -match '^\((\d+)/(\d+)\)'){ Write-Host "`r  $($Matches[1]) из $($Matches[2])   " -NoNewline }; if($s -match 'Finished successfully'){ $good=$true } } } finally { $ErrorActionPreference='Stop'; Pop-Location }
+    Write-Host ''
+  }
+  if(-not $good){ throw "Основа не докачалась. Запусти батник снова, он продолжит. Если повторится, скинь файл $log" }
+  Say '[3/4] Проверяю моды, которые качаются отдельно.'; Get-Manual $mc
+  if($l.Kind -eq 'prism'){
+    $ram=[int]((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB); $max=$(if($ram -ge 23){10240}elseif($ram -ge 15){8192}else{6144})
+    $utf=New-Object Text.UTF8Encoding $false
+    [IO.File]::WriteAllText("$path\mmc-pack.json",'{"components":[{"important":true,"uid":"net.minecraft","version":"1.20.1"},{"uid":"net.minecraftforge","version":"47.4.29"}],"formatVersion":1}',$utf)
+    [IO.File]::WriteAllLines("$path\instance.cfg",[string[]]@('[General]','ConfigVersion=1.2','InstanceType=OneSix','iconKey=default',"name=$newName",'OverrideMemory=true','MinMemAlloc=4096',"MaxMemAlloc=$max",'OverrideJavaLocation=true','AutomaticJava=false','IgnoreJavaCompatibility=true',"JavaPath=$($java.Replace('\','/') -replace 'java\.exe$','javaw.exe')"),$utf)
+  }
+  [pscustomobject]@{Name=$newName;Path=$path;Mc=$mc;Base=$l.Base;Dir=(Split-Path $path);Kind=$(if($l.Kind -eq 'prism'){'prism'}else{'mrpack'});Launcher=$l.Name;Git=$false;New=$true;Java=$java}
+}
+function New-Mrpack($e){
+  $o="$($e.Path)\Superior GIT.mrpack"; if(Test-Path -LiteralPath $o){ [IO.File]::Delete($o) }
+  Add-Type -A System.IO.Compression; $z=[IO.Compression.ZipFile]::Open($o,'Create')
+  try{ $w=New-Object IO.StreamWriter $z.CreateEntry('modrinth.index.json').Open(); $w.Write('{"formatVersion":1,"game":"minecraft","versionId":"2.0.2","name":"Superior GIT","files":[],"dependencies":{"minecraft":"1.20.1","forge":"47.4.29"}}'); $w.Close()
+    $n=$e.Mc.Length+1; foreach($f in Get-ChildItem -LiteralPath $e.Mc -Recurse -File -Force){ $lv=$(if($f.Extension -in '.jar','.zip'){'NoCompression'}else{'Fastest'}); [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z,$f.FullName,'overrides/'+$f.FullName.Substring($n).Replace('\','/'),$lv) } } finally { $z.Dispose() }
+  $o
+}
+
 try {
   Say '=== Superior с автообновлением ===' Cyan
   if(-not $T){ while(Get-Process -Name freesmlauncher,prismlauncher,polymc,multimc,ATLauncher -EA 0){ Say 'Закрой лаунчер и игру, потом нажми Enter.' Yellow; [void](Read-Host) } }
   Say 'Ищу сборку в лаунчерах.'
   $all=@(Get-Known)
-  if(-not $all.Count){ Say 'В обычных местах нет, ищу по всем дискам. Это может занять пару минут.' Yellow; $all=@(Get-Scan) }
+  $fresh=[bool]$env:SUP_NEW
+  if(-not $all.Count -and -not $fresh){ Say 'В обычных местах нет, ищу по всем дискам. Это может занять пару минут.' Yellow; $all=@(Get-Scan) }
   $all=@($all | sort Mc -Unique)
-  while(-not $all.Count){
+  if(-not $all.Count -and -not $fresh){
     if($T){ throw 'Не нашёл Superior.' }
-    $p=(Read-Host 'Не нашёл Superior 2.0.2. Перетащи сюда папку сборки (где лежит mods) и нажми Enter, или просто Enter для выхода').Trim(' "'); if(-not $p){ throw 'Сначала поставь Superior 2.0.2 в своём лаунчере и запусти её один раз.' }
-    $all=@(foreach($s in '','\minecraft','\.minecraft','\instance'){ Get-Entry ($p+$s) 'указано вручную' })
+    $p=(Read-Host 'Superior не нашёл. Enter: поставить с нуля. Или перетащи сюда папку сборки (где лежит mods) и нажми Enter').Trim(' "')
+    if(-not $p){ $fresh=$true } else { $all=@(foreach($s in '','\minecraft','\.minecraft','\instance'){ Get-Entry ($p+$s) 'указано вручную' }); if(-not $all.Count){ throw 'В этой папке нет Superior.' } }
   }
   # где автообновление уже стоит, исходную сборку того же лаунчера не предлагаем
   $done=@($all | ? Git | % Launcher); $all=@($all | ? { $_.Git -or $done -notcontains $_.Launcher })
-  $e=$all[0]
-  if($all.Count -gt 1){ Say 'Нашёл несколько сборок. С какой работаем?'; for($i=0;$i -lt $all.Count;$i++){ Say ("  {0}. {1}  [{2}]{3}  {4}" -f ($i+1),$all[$i].Name,$all[$i].Launcher,$(if($all[$i].Git){' уже с обновлением'}),$all[$i].Path) }; $n=0; while($n -lt 1 -or $n -gt $all.Count){ [void][int]::TryParse((Read-Host 'Номер'),[ref]$n) }; $e=$all[$n-1] }
+  $e=$null; if($all.Count){ $e=$all[0] }
+  if(-not $fresh -and ($all.Count -gt 1 -or (-not $T -and -not $all[0].Git))){ Say 'Нашёл сборку. С какой работаем?'; for($i=0;$i -lt $all.Count;$i++){ Say ("  {0}. {1}  [{2}]{3}  {4}" -f ($i+1),$all[$i].Name,$all[$i].Launcher,$(if($all[$i].Git){' уже с обновлением'}),$all[$i].Path) }; Say '  0. Поставить новую с нуля'; $n=-1; while($n -lt 0 -or $n -gt $all.Count){ if(-not [int]::TryParse((Read-Host 'Номер'),[ref]$n)){ $n=-1 } }; if($n){ $e=$all[$n-1] }else{ $fresh=$true } }
+  if($fresh){ $e=New-Superior; if(-not $e){ return } }
   Say "Сборка: $($e.Name) [$($e.Launcher)]" Green
   while(Test-Busy $e.Mc){ if($T){ throw 'Игра открыта.' }; Say 'Игра ещё открыта. Закрой её и нажми Enter.' Yellow; [void](Read-Host) }
   $ready=$e.Git; $mc=$e.Mc; $dst=$e.Path; $show=$e.Name
-  if($ready){ Say 'Автообновление тут уже есть, ничего не копирую, только проверяю.' Green }
+  if($e.New){ Say '[4/4] Наши моды, перевод и графика.' }
+  elseif($ready){ Say 'Автообновление тут уже есть, ничего не копирую, только проверяю.' Green }
   elseif($e.Kind -eq 'prism'){
     $dst="$($e.Dir)\$newName"; $show=$newName
     if(Test-Path -LiteralPath $dst){ throw "Папка $dst уже есть, но она не доделана. Переименуй или удали её в лаунчере и запусти снова." }
@@ -107,15 +204,15 @@ try {
     foreach($w in $what){ robocopy "$mc\$w" "$bak\$w" /E /MT:16 /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null; if($LASTEXITCODE -ge 8){ throw "Запасная копия не удалась, код robocopy $LASTEXITCODE. Сборку не трогал." } }
     if(Test-Path -LiteralPath "$mc\options.txt"){ Copy-Item -LiteralPath "$mc\options.txt" "$bak\options.txt" -Force }
   }
-  Say '[2/3] Качаю файлы обновления и настраиваю запуск.'
+  if(-not $e.New){ Say '[2/3] Качаю файлы обновления и настраиваю запуск.' }
   $w=New-Object Net.WebClient; foreach($f in 'packwiz-installer-bootstrap.jar','obnovit.bat'){ $w.DownloadFile("$repo/client/$f","$mc\$f") }
   $auto=$false
-  if($e.Kind -eq 'prism'){ $set=[ordered]@{ PreLaunchCommand=$hook; OverrideCommands='true' }; if(-not $ready){ $set['name']=$newName }; Set-Cfg "$dst\instance.cfg" $set; $auto=$true }
+  if($e.Kind -eq 'prism'){ $set=[ordered]@{ PreLaunchCommand=$hook; OverrideCommands='true' }; if(-not $ready -and -not $e.New){ $set['name']=$newName }; Set-Cfg "$dst\instance.cfg" $set; $auto=$true }
   elseif($e.Kind -eq 'atl'){ $auto=Set-Atl "$mc\instance.json" }
-  $e.Path=$dst; $java=Find-Java $e
+  $e.Path=$dst; $java=$(if($e.New){ $e.Java }else{ Find-Java $e })
   if(-not $java){ Say 'Java для проверки не нашлась. Запусти игру один раз, закрой её и запусти этот батник снова.' Yellow }
   else {
-    Say '[3/3] Первое обновление и проверка, около минуты.'
+    if(-not $e.New){ Say '[3/3] Первое обновление и проверка, около минуты.' }
     $env:INST_JAVA=$java; $log="$mc\obnovlenie.log"; $ErrorActionPreference='Continue'; $out=& "$mc\obnovit.bat" 2>&1 | % { "$_" }; $ErrorActionPreference='Stop'; [IO.File]::WriteAllLines($log,[string[]]$out)
     $ok=[bool]($out -match 'Finished successfully'); $new=@($out -match '\) Downloaded ')
     $ru=$ok -and (Test-Path -LiteralPath "$mc\resourcepacks\Superior-RU-2.0.2.zip") -and [bool](Select-String -LiteralPath "$mc\options.txt" -Pattern "^lang:ru_ru" -Quiet -EA 0)
@@ -124,6 +221,18 @@ try {
     if($ok){ Say "РАБОТАЕТ. Скачано файлов: $($new.Count), модов в сборке: $(@(Get-ChildItem -LiteralPath "$mc\mods" -Filter *.jar).Count)." Green } else { Say "ОБНОВЛЕНИЕ НЕ ПРОШЛО. Скинь файл $log" Red }
     if($dbl.Count){ Say 'Один и тот же мод лежит в двух версиях, игра может не запуститься. Скинь этот список:' Red; $dbl | % { Say "  $($_.Name): $($_.Value -join ' и ')" Red } }
     if($ru){ Say "Перевод на русский включён." Green } elseif($ok){ Say "Перевод не нашёлся, игра будет на английском." Yellow }
+  }
+  if($e.New){
+    if(-not $ok){ return }
+    [IO.File]::Delete("$mc\packwiz-baza.json"); [IO.File]::Delete("$mc\ustanovka.log")
+    if($e.Kind -eq 'mrpack'){
+      Say 'Собираю файл для лаунчера, пара минут.'; $pk=New-Mrpack $e
+      Say "Готово: $pk" Green
+      if($e.Launcher -eq 'Modrinth'){ Say '  1. Сейчас откроется Modrinth, нажми Install (если нет: плюс, From file, и выбери этот файл).'; if(-not $T){ try{ Start-Process $pk }catch{} } }
+      else { Say '  1. ATLauncher: Instances, Import, выбери этот файл.'; if(-not $T){ Start-Process explorer.exe "/select,`"$pk`"" } }
+      Say '  2. Когда поставится, закрой лаунчер и запусти этот батник ещё раз: он включит автообновление.'; Say "  3. Потом папку $($e.Path) можно удалить."; return
+    }
+    [IO.File]::Delete("$dst\.sup-novaya")
   }
   Say ''
   if($auto){ Say 'Дальше сборка обновляется сама при каждом запуске.' Green }

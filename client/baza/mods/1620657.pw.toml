@@ -1,0 +1,13 @@
+name = "fastali-2.2-all.jar"
+filename = "fastali-2.2-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ab73d4e7bfe685ab7813cf0a45725f20633c9058"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9699133
+project-id = 1620657

@@ -1,0 +1,13 @@
+name = "superior_shop-0.1.10.jar"
+filename = "superior_shop-0.1.10.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "24f32a38d55dcf9225a3d42e27b41fe849091b12"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10398697
+project-id = 1480107

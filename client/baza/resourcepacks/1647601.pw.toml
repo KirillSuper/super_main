@@ -1,0 +1,13 @@
+name = "Mandala_Golden_Cursor_V1.3.zip"
+filename = "Mandala_Golden_Cursor_V1.3.zip"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "0db6e16323597ee070f085cdf0fad1dedabce445"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8619960
+project-id = 1647601

@@ -1,0 +1,13 @@
+name = "Better Goat Horns.zip"
+filename = "Better Goat Horns.zip"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "195d98119aeb0bb0f44a1182167cd727d0e18b4a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5472000
+project-id = 1049879

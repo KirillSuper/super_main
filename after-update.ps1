@@ -41,3 +41,9 @@ Step 'far-view-auto' {
     if ($n -ne $t) { $null = ConvertFrom-Json $n; Copy-Item -LiteralPath $f "$f.bak-git" -Force; [IO.File]::WriteAllText($f, $n, $utf); Write-Host '[PACK] far view: auto mode, distance unchanged' }
     return $true
 }
+# Graphics and shaders for this PC, once. Later the player changes them with GRAFIKA.bat or in the game.
+Step 'grafika-1' {
+    if (-not (Test-Path -LiteralPath "$mc\grafika.ps1")) { return }
+    powershell -NoProfile -ExecutionPolicy Bypass -File "$mc\grafika.ps1" -Auto | Write-Host
+    return ($LASTEXITCODE -eq 0)
+}

@@ -1,0 +1,13 @@
+name = "fromtheshadowsreborn-2.9.jar"
+filename = "fromtheshadowsreborn-2.9.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f053366be4526dc2b1ce3c715870d0c3c1687fde"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7217618
+project-id = 986907

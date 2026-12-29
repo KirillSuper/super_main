@@ -1,0 +1,36 @@
+mods	boslm-1.20.1-1.1.0.jar	1e887e6994d63ced2f4e15db01e855fd5cfefe5c	910643	https://www.curseforge.com/minecraft/mc-mods/box-of-structures-legendary-monsters/download/8720807
+mods	ba_bt-1.20.1-3.0.0-beta3.2.1.jar	fd9fc82fbdca5364992ec1b6518e3eb8d5bdc8ab	54453322	https://www.curseforge.com/minecraft/mc-mods/brassamberbattletowers/download/7453586
+mods	eoh-1.0.2-forge-1.20.1.jar	ffdd3368118c1bc611459f4c6c19dad48eea0eaf	27734047	https://www.curseforge.com/minecraft/mc-mods/echoes-of-horizons/download/9082570
+mods	eco_stack_manager-forge-1.20.1-1.4.1.jar	7080787d027fa723fe50cc9e619e3c9c055c6f64	104383	https://www.curseforge.com/minecraft/mc-mods/eco-stack-manager/download/6878260
+mods	formidulus.jar	a1ef7295020c97e449607a9c12b9332770ddd2cf	26168461	https://www.curseforge.com/minecraft/mc-mods/formidulus-reforged/download/10193622
+mods	horizon_compass-1.0.0.jar	ec21b3393f3558305d3db4c6310afda56b4c6c32	31160	https://www.curseforge.com/minecraft/mc-mods/horizon-compass/download/7387590
+mods	lootr_liason-1.2.2+1.20.1-forge.jar	6e87a8a108861e04ca32c6a4a1425745a2331973	68177	https://www.curseforge.com/minecraft/mc-mods/lootr-liaison/download/8679880
+mods	MetalUpscaler-forge-0.6.0+mc1.20.1.jar	c54172f654896ef1d07250f9e95db669481ef192	73570025	https://www.curseforge.com/minecraft/mc-mods/metal-upscaler/download/9336132
+mods	mods_optimizer-forge-1.20.1-4.3.0.jar	f48f4debeb8fadadee63999256fde117b0c7727f	208033	https://www.curseforge.com/minecraft/mc-mods/mods-optimizer/download/7329997
+mods	RoE_SFX 0.0.3.jar	3410396a9d11b8b42fc96469bf747ced909f15af	2881389	https://www.curseforge.com/minecraft/mc-mods/recreation-of-exile-sfx/download/6240763
+mods	souls_like_bosses-1.20.1-1.1.3.jar	07bb1b12b9281dca4a0bf543fd0fd740b66b53dc	75770875	https://www.curseforge.com/minecraft/mc-mods/souls-like-bosses-reforged/download/9561203
+mods	superior_additions-0.1.0.jar	3d1aa10100b0fc80b5975acfce9faf21d7aa34f8	2747156	https://www.curseforge.com/minecraft/mc-mods/superior-additions/download/10398722
+mods	superior_difficulty-0.1.0.jar	5345eb523e6c1e34fc81d84d064a283b9d1e4be9	670769	https://www.curseforge.com/minecraft/mc-mods/superior-difficulty/download/10398672
+mods	superior_dungeons.jar	c0cdc0eaf179f8c1718e2127eb5d1974638c537d	601033	https://www.curseforge.com/minecraft/mc-mods/superior-dungeons/download/10226451
+mods	superior_equipment-0.1.0.jar	d3c303eb2c16a0fdec5245e62528c4b0701db62c	668452	https://www.curseforge.com/minecraft/mc-mods/superior-equipment/download/10398683
+mods	superior_gambling.jar	24a939240f0a58f151efb5131f4c97e2067e82fe	432142	https://www.curseforge.com/minecraft/mc-mods/superior-gambling/download/10179293
+mods	superior_hud-0.3.0.jar	648cd288f82c50dde56e525c550c69f83d9f1f52	2517934	https://www.curseforge.com/minecraft/mc-mods/superior-hud/download/10398692
+mods	superior_inventory-0.1.0.jar	d8b015c60938d9f584710decb5fd4c7d72bfb136	184667	https://www.curseforge.com/minecraft/mc-mods/superior-inventory/download/10398684
+mods	superior_lib-0.1.1.jar	74ded502c1d04ed5af794a278d9c276288eb9407	29638169	https://www.curseforge.com/minecraft/mc-mods/superior-lib/download/10401190
+mods	superior_miapi-0.1.5.jar	bd77dcafcf3267bd6ce1a3ff9a6206d54e05f1f6	4656678	https://www.curseforge.com/minecraft/mc-mods/superior-modular/download/10401201
+mods	superior_respawn-0.1.0.jar	82d98e83f7e4d83d2965af14c742e12da5a8551e	22626	https://www.curseforge.com/minecraft/mc-mods/superior-respawn/download/10189302
+mods	superior_skills-0.1.1.jar	4501510afa3eea6e514383506ad5d523981a288e	13864951	https://www.curseforge.com/minecraft/mc-mods/superior-skills/download/10401222
+mods	superior_skylines-0.1.2.jar	5e0d7642c237884c4bbf95b5a391a88d68108887	14033658	https://www.curseforge.com/minecraft/mc-mods/superior-skylines/download/10398700
+mods	superior_sounds_ambience-1.0.1.jar	7c22fa9a09af9ba34fb201819f59f138cdfed415	176760267	https://www.curseforge.com/minecraft/mc-mods/superior-sounds-ambience/download/10250275
+mods	superior_sounds_bosses.jar	5bc0660615195ddeb7dc452a2eedbc4eeb2148b5	85066973	https://www.curseforge.com/minecraft/mc-mods/superior-sounds-bosses/download/10190960
+mods	superior_sounds-0.1.0.jar	ea5ca8e8605600f78a3591c9936b0317c4d7aa5f	619913	https://www.curseforge.com/minecraft/mc-mods/superior-sounds-core/download/10400504
+mods	superior_story-1.1.0.jar	35ecb5d14235cd952b32cbcef40d53a21ca6fa41	1690253	https://www.curseforge.com/minecraft/mc-mods/superior-story/download/10398691
+mods	superior_tooltips-0.1.0.jar	43fe7f305aeec23964e00f0173bdbf55b6c5ee39	954740	https://www.curseforge.com/minecraft/mc-mods/superior-tooltips/download/10398687
+mods	superior_worldgen-1.0.35.jar	6e55e502c513379fc59a9de9dd03652ca453592e	16789741	https://www.curseforge.com/minecraft/mc-mods/superior-worldgen/download/10398719
+mods	totw_modded-forge-1.20.1-1.0.6.jar	72d92991bd2ee954653b70d4080091e1ca379002	285837	https://www.curseforge.com/minecraft/mc-mods/towers-of-the-wild-modded/download/6353903
+resourcepacks	noendremeyes.zip	7c66c97a8273554109beb3195b17c3b5c8c2fe58	9304	https://www.curseforge.com/minecraft/texture-packs/end-remastered-no-eyes/download/5070377
+resourcepacks	Frozy's Quest Book.zip	7e7230e3478b5c1ddb1617cb55b00c6aa711f2fd	20394	https://www.curseforge.com/minecraft/texture-packs/frozys-quest-book/download/4637931
+resourcepacks	idasconfig-1.12.1-1.20.1.zip	71a5bf6dfe7e30e500ab94bf201ab3472e57ccd6	11025393	https://www.curseforge.com/minecraft/texture-packs/idas-config/download/7046807
+resourcepacks	Roaring_Reanimated.zip	34251eaacfa4ba86f5d8177e19dd390f5ca84ef1	283450	https://www.curseforge.com/minecraft/texture-packs/roaring-reanimated/download/8476395
+resourcepacks	Mandala's GUI - Dark Mode Compat 0.3.2.zip	2a08521c6db8d119ea74d04704a878bdcfd41cc2	554210	https://www.curseforge.com/minecraft/texture-packs/unofficial-mandalas-gui-dark-mode-mod/download/7063749
+resourcepacks	Mandala's GUI - Dark Mode Compat Neo 0.3 Fix.zip	3b108d95f1830d4e8a12d46b393eb18ff51c19ec	610940	https://www.curseforge.com/minecraft/texture-packs/unofficial-mandalas-gui-dark-mode-neo/download/6386222

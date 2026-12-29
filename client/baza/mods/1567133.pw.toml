@@ -1,0 +1,13 @@
+name = "EternalStarlight-0.9.0-hotfix.jar"
+filename = "EternalStarlight-0.9.0-hotfix.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "dc94b081efb644003ce8d5e46aa6de6ac773875f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9022648
+project-id = 1567133

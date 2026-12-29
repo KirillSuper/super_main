@@ -1,0 +1,13 @@
+name = "collections_of_optimizations-6.0.14-all.jar"
+filename = "collections_of_optimizations-6.0.14-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4e37a86dfd5d696572ae71698d2f4e62a1023905"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10057894
+project-id = 1630261

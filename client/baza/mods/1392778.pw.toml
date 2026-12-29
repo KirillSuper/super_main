@@ -1,0 +1,13 @@
+name = "bossesunleashed-1.0.4-hotfix.jar"
+filename = "bossesunleashed-1.0.4-hotfix.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "21d98e25406e44a580450279c0becbb0aedbe0c5"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7704181
+project-id = 1392778

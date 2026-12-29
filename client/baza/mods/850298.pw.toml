@@ -1,0 +1,13 @@
+name = "PassiveSkillTree-1.20.1-BETA-0.7.6c-all.jar"
+filename = "PassiveSkillTree-1.20.1-BETA-0.7.6c-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "456b552decdc301adc6a3cef0992dd5135405e6f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8397486
+project-id = 850298

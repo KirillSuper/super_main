@@ -1,0 +1,13 @@
+name = "ragdollifiedamp-forge-1.20.1-0.1.1-BETA.jar"
+filename = "ragdollifiedamp-forge-1.20.1-0.1.1-BETA.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7b74cc621a312c3a8b3976a87401ae9e2544ec0f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9413022
+project-id = 1705625

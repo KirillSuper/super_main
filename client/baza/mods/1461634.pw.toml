@@ -1,0 +1,13 @@
+name = "somakespells-1.1.0-1.20.1.jar"
+filename = "somakespells-1.1.0-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c02e178653f979fb64e45e8be4d201771f472542"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9671825
+project-id = 1461634

@@ -1,0 +1,13 @@
+name = "roacw-1.2.4.jar"
+filename = "roacw-1.2.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ac80954185265abd33322b86dbf2cb17ff7d9e40"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9411771
+project-id = 1530229

@@ -1,0 +1,13 @@
+name = "Aurora Palace - Regeared (1.19.4 + 1.20.1).zip"
+filename = "Aurora Palace - Regeared (1.19.4 + 1.20.1).zip"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "cb292a5c805425527ea983a85545fc0973c9ff44"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5582615
+project-id = 1074703

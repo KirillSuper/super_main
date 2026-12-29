@@ -1,0 +1,13 @@
+name = "Superior 2.0.2 base"
+author = "Chummycho"
+version = "2.0.2"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "c53193552af293dab9332ea3fb471c1089e6b097debfd2be5cf5faab6ddc6db2"
+
+[versions]
+forge = "47.4.29"
+minecraft = "1.20.1"

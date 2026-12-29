@@ -1,0 +1,13 @@
+name = "GeckoLib-Animation-Optimizer-1.20.1-forge-1.0.1.jar"
+filename = "GeckoLib-Animation-Optimizer-1.20.1-forge-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "192faa05a5cd13e5a5b567c61c4f171ee772f95d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9087524
+project-id = 1621007
