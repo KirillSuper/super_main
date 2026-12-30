@@ -398,6 +398,10 @@ hash = "9a2c365e2139679c570f3628a30df50b4b684dc23c474e00ed821d1f791ea4f4"
 metafile = true
 
 [[files]]
+file = "mods/dragonseats-1.0.jar"
+hash = "bfea9d607ffa37a2b239c783dba858d7084841da9206ff0b3aa3e688448bfc55"
+
+[[files]]
 file = "mods/dsbg-1-0-1-20-1.pw.toml"
 hash = "bad1e89d20e6d10ff41512755da4e6f468231fd4166436421f9c1619905c98cf"
 metafile = true
