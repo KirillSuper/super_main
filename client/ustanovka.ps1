@@ -2,6 +2,9 @@ $ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 $repo='https://raw.githubusercontent.com/KirillSuper/super_main/main'; $newName='Superior GIT'; $hook='cmd /c obnovit.bat'
 $T=$env:SUP_TEST; $app=$env:APPDATA; $loc=$env:LOCALAPPDATA; $usr=$env:USERPROFILE; if($T){ $app=$loc=$usr=$T }
+# папка загрузок может быть перенесена на другой диск
+$dl="$usr\Downloads"; if(-not $T){ try{ $x=(Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders")."{374DE290-123F-4565-9164-39C4925E467B}"; if($x -and (Test-Path -LiteralPath $x)){ $dl=$x } }catch{} }
+Add-Type -A System.IO.Compression; Add-Type -A System.IO.Compression.FileSystem
 function Say($s,$c='Gray'){ Write-Host $s -ForegroundColor $c }
 function Get-Entry($mc,$launcher,$base,$dir){
   if(-not (Test-Path -LiteralPath "$mc\mods") -or (Test-Path -LiteralPath "$mc\server.properties")){ return }
@@ -76,10 +79,18 @@ function Get-Doubles($mods){
   $ids.GetEnumerator() | ? { $_.Value.Count -gt 1 }
 }
 function Get-Zip {
-  $dirs=@($env:SUP_ZIP,(Get-Location).Path,"$usr\Downloads","$usr\Desktop","$usr\OneDrive\Desktop") | ? { $_ }
-  foreach($d in $dirs){ foreach($f in @(Get-ChildItem -LiteralPath $d -Filter '*uperior*.zip' -File -EA 0)){ if(Test-Zip $f.FullName){ return $f.FullName } } }
-  while(-not $T){ $p=(Read-Host 'Перетащи сюда файл Superior-v2.0.2.zip и нажми Enter, или просто Enter для выхода').Trim(' "'); if(-not $p){ break }; if((Test-Path -LiteralPath $p) -and (Test-Zip $p)){ return $p }; Say 'Это не Superior 2.0.2.' Yellow }
-  throw 'Нужен файл Superior-v2.0.2.zip. Положи его рядом с батником и запусти снова.'
+  # если рядом или в Загрузках уже лежит архив 2.0.2, берём его, иначе качаем
+  $here=(Get-Location).Path; $dirs=@($env:SUP_ZIP,$here,(Split-Path $here),$dl,"$usr\Desktop","$usr\OneDrive\Desktop") | ? { $_ }
+  foreach($d in $dirs){ foreach($q in $d,"$d\Telegram Desktop"){ foreach($f in @(Get-ChildItem -LiteralPath $q -Filter "*uperior*.zip" -File -EA 0)){ if(Test-Zip $f.FullName){ return $f.FullName } } } }
+  # 2.0.2 автор с CurseForge убрал: берём официальную 2.0.3 и доводим до 2.0.2 файлом do-2.0.2.zip
+  $o="$loc\Superior-v2.0.3.zip"; $sha='D309F36B2CB04AA8273E2A6486ADD67DB3F92484'; $u='https://edge.forgecdn.net/files/10427/329/Superior-v2.0.3.zip'
+  for($i=1;$i -le 4;$i++){
+    if((Test-Path -LiteralPath $o) -and (Get-Item -LiteralPath $o).Length -ge 183830558){ if((Get-FileHash -LiteralPath $o -Algorithm SHA1).Hash -eq $sha){ return $o }; [IO.File]::Delete($o) }
+    Say 'Качаю основу сборки с CurseForge, 175 МБ.'
+    $ErrorActionPreference='Continue'
+    try{ if(Get-Command curl.exe -EA 0){ & curl.exe -fL -C - --retry 3 --connect-timeout 20 -# -o $o $u | Out-Null } else { (New-Object Net.WebClient).DownloadFile($u,$o) } }catch{ Say "  $($_.Exception.Message)" Yellow } finally { $ErrorActionPreference='Stop' }
+  }
+  throw 'Основа с CurseForge не скачалась. Проверь интернет (или включи VPN) и запусти батник снова, он продолжит.'
 }
 function Test-Zip($f){
   Add-Type -A System.IO.Compression.FileSystem
@@ -90,6 +101,11 @@ function Expand-Base($zip,$mc){
   try{ foreach($e in $z.Entries){ if(-not $e.Name -or -not $e.FullName.StartsWith('overrides/')){ continue }
     $o=[IO.Path]::GetFullPath("$root\"+$e.FullName.Substring(10).Replace('/','\')); if(-not $o.StartsWith("$root\")){ continue }
     [void][IO.Directory]::CreateDirectory((Split-Path $o)); [IO.Compression.ZipFileExtensions]::ExtractToFile($e,$o,$true) } } finally { $z.Dispose() }
+}
+function Set-202($mc){
+  $f="$mc\do-2.0.2.zip"; (New-Object Net.WebClient).DownloadFile("$repo/client/baza/do-2.0.2.zip",$f); Expand-Base $f $mc
+  $z=[IO.Compression.ZipFile]::OpenRead($f); try{ $r=New-Object IO.StreamReader $z.GetEntry('udalit.txt').Open(); $l=$r.ReadToEnd() -split "`n"; $r.Close() } finally { $z.Dispose() }
+  foreach($n in $l){ if($n.Trim()){ $p="$mc\"+$n.Trim().Replace('/','\'); if(Test-Path -LiteralPath $p){ [IO.File]::Delete($p) } } }; [IO.File]::Delete($f)
 }
 function Get-Java17($to){
   if(Test-Path -LiteralPath $to){ $j=Get-ChildItem -LiteralPath $to -Recurse -Filter java.exe -EA 0 | select -First 1 -Expand FullName; if($j){ return $j } }
@@ -102,7 +118,7 @@ function Get-Java17($to){
 function Get-Manual($mc){
   $wc=New-Object Net.WebClient; $wc.Encoding=[Text.Encoding]::UTF8
   $all=@($wc.DownloadString("$repo/client/baza/ruchnye.txt") -split "`n" | ? { $_.Trim() } | % { $a=$_.Trim() -split "`t"; [pscustomobject]@{Dir=$a[0];Name=$a[1];Sha=$a[2];Size=[long]$a[3];Url=$a[4]} })
-  $from=@(@(Get-Known) | % { "$($_.Mc)\mods"; "$($_.Mc)\resourcepacks" }) + @((Get-Location).Path,"$((Get-Location).Path)\mody","$usr\Downloads")
+  $from=@(@(Get-Known) | % { "$($_.Mc)\mods"; "$($_.Mc)\resourcepacks" }) + @((Get-Location).Path,"$((Get-Location).Path)\mody",$dl)
   $look={ foreach($d in $from){ if(-not (Test-Path -LiteralPath $d)){ continue }; foreach($f in Get-ChildItem -LiteralPath $d -File -EA 0){ foreach($m in @($left | ? Size -eq $f.Length)){ try{ if((Get-FileHash -LiteralPath $f.FullName -Algorithm SHA1).Hash -eq $m.Sha){ [void][IO.Directory]::CreateDirectory("$mc\$($m.Dir)"); Copy-Item -LiteralPath $f.FullName "$mc\$($m.Dir)\$($m.Name)" -Force } }catch{} } } } }
   $miss={ @($all | ? { $p="$mc\$($_.Dir)\$($_.Name)"; -not (Test-Path -LiteralPath $p) -or (Get-Item -LiteralPath $p).Length -ne $_.Size }) }
   $left=@(& $miss); if($left.Count){ & $look; $left=@(& $miss) }
@@ -123,21 +139,19 @@ function New-Superior {
   foreach($n in 'FreesmLauncher','PrismLauncher','PolyMC','MultiMC'){ if(Test-Path -LiteralPath "$app\$n"){ $can+=[pscustomobject]@{Name=$n;Kind='prism';Base="$app\$n"} } }
   foreach($n in 'ModrinthApp','com.modrinth.theseus'){ if((Test-Path -LiteralPath "$app\$n") -and -not ($can | ? Name -eq 'Modrinth')){ $can+=[pscustomobject]@{Name='Modrinth';Kind='mrpack';Base="$app\$n"} } }
   if(Test-Path -LiteralPath "$app\ATLauncher"){ $can+=[pscustomobject]@{Name='ATLauncher';Kind='mrpack';Base="$app\ATLauncher"} }
-  if(Test-Path -LiteralPath "$usr\curseforge"){ $can+=[pscustomobject]@{Name='CurseForge';Kind='curse';Base="$usr\curseforge"} }
+  if(Test-Path -LiteralPath "$usr\curseforge"){ $can+=[pscustomobject]@{Name='CurseForge';Kind='mrpack';Base="$usr\curseforge"} }
   if(-not $can.Count){ throw 'Не нашёл лаунчер, в который можно поставить сборку. Поставь Prism Launcher (prismlauncher.org), открой его один раз, войди в аккаунт и запусти этот батник снова.' }
   $l=$can[0]
   if($env:SUP_LAUNCH){ $l=@($can | ? Name -eq $env:SUP_LAUNCH)[0] }
   elseif($can.Count -gt 1){ Say 'В какой лаунчер ставить?'; for($i=0;$i -lt $can.Count;$i++){ Say "  $($i+1). $($can[$i].Name)" }; $n=0; while($n -lt 1 -or $n -gt $can.Count){ [void][int]::TryParse((Read-Host 'Номер'),[ref]$n) }; $l=$can[$n-1] }
   Say "Ставлю с нуля: $($l.Name)" Green
   $zip=Get-Zip; Say "Основа: $zip"
-  if($l.Kind -eq 'curse'){
-    Say 'CurseForge сам ставит эту сборку целиком:' Yellow; Say '  1. CurseForge, Minecraft, Create Custom Profile, внизу Import.'; Say "  2. Выбери файл $zip и дождись конца."; Say '  3. Запусти этот батник ещё раз, он добавит наши моды и настройки.'; return }
   if($l.Kind -eq 'prism'){
     $dir=Get-InstDir $l.Base; $path="$dir\$newName"; $mc="$path\minecraft"; $jdir="$($l.Base)\java\superior-17"
   } else { $path="$usr\Superior-ustanovka"; $mc="$path\sborka"; $jdir="$path\java" }
   if((Test-Path -LiteralPath $path) -and -not (Test-Path -LiteralPath "$path\.sup-novaya")){ throw "Папка $path уже есть. Переименуй её и запусти снова." }
   [void][IO.Directory]::CreateDirectory($mc); Test-Space $path 5GB; [IO.File]::WriteAllText("$path\.sup-novaya",'')
-  Say '[1/4] Распаковываю основу.'; Expand-Base $zip $mc; [IO.File]::Delete("$mc\.superior-git")
+  Say '[1/4] Распаковываю основу.'; Expand-Base $zip $mc; if($zip -like '*-v2.0.3.zip'){ Set-202 $mc }; [IO.File]::Delete("$mc\.superior-git")
   $java=Get-Java17 $jdir
   Say '[2/4] Качаю моды основы, это несколько минут.'
   $boot="$mc\packwiz-installer-bootstrap.jar"; (New-Object Net.WebClient).DownloadFile("$repo/client/packwiz-installer-bootstrap.jar",$boot)
@@ -159,9 +173,10 @@ function New-Superior {
   [pscustomobject]@{Name=$newName;Path=$path;Mc=$mc;Base=$l.Base;Dir=(Split-Path $path);Kind=$(if($l.Kind -eq 'prism'){'prism'}else{'mrpack'});Launcher=$l.Name;Git=$false;New=$true;Java=$java}
 }
 function New-Mrpack($e){
-  $o="$($e.Path)\Superior GIT.mrpack"; if(Test-Path -LiteralPath $o){ [IO.File]::Delete($o) }
+  # Modrinth и ATLauncher берут mrpack, приложение CurseForge: zip со своим manifest.json
+  $cf=$e.Launcher -eq 'CurseForge'; $o="$($e.Path)\Superior GIT.$(if($cf){'zip'}else{'mrpack'})"; if(Test-Path -LiteralPath $o){ [IO.File]::Delete($o) }
   Add-Type -A System.IO.Compression; $z=[IO.Compression.ZipFile]::Open($o,'Create')
-  try{ $w=New-Object IO.StreamWriter $z.CreateEntry('modrinth.index.json').Open(); $w.Write('{"formatVersion":1,"game":"minecraft","versionId":"2.0.2","name":"Superior GIT","files":[],"dependencies":{"minecraft":"1.20.1","forge":"47.4.29"}}'); $w.Close()
+  try{ $w=New-Object IO.StreamWriter $z.CreateEntry($(if($cf){'manifest.json'}else{'modrinth.index.json'})).Open(); $w.Write($(if($cf){'{"minecraft":{"version":"1.20.1","modLoaders":[{"id":"forge-47.4.29","primary":true}]},"manifestType":"minecraftModpack","manifestVersion":1,"name":"Superior GIT","version":"2.0.2","author":"","files":[],"overrides":"overrides"}'}else{'{"formatVersion":1,"game":"minecraft","versionId":"2.0.2","name":"Superior GIT","files":[],"dependencies":{"minecraft":"1.20.1","forge":"47.4.29"}}'})); $w.Close()
     $n=$e.Mc.Length+1; foreach($f in Get-ChildItem -LiteralPath $e.Mc -Recurse -File -Force){ $lv=$(if($f.Extension -in '.jar','.zip'){'NoCompression'}else{'Fastest'}); [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z,$f.FullName,'overrides/'+$f.FullName.Substring($n).Replace('\','/'),$lv) } } finally { $z.Dispose() }
   $o
 }
@@ -224,12 +239,13 @@ try {
   }
   if($e.New){
     if(-not $ok){ return }
+    $q="$loc\Superior-v2.0.3.zip"; if(Test-Path -LiteralPath $q){ [IO.File]::Delete($q) }
     [IO.File]::Delete("$mc\packwiz-baza.json"); [IO.File]::Delete("$mc\ustanovka.log")
     if($e.Kind -eq 'mrpack'){
       Say 'Собираю файл для лаунчера, пара минут.'; $pk=New-Mrpack $e
       Say "Готово: $pk" Green
       if($e.Launcher -eq 'Modrinth'){ Say '  1. Сейчас откроется Modrinth, нажми Install (если нет: плюс, From file, и выбери этот файл).'; if(-not $T){ try{ Start-Process $pk }catch{} } }
-      else { Say '  1. ATLauncher: Instances, Import, выбери этот файл.'; if(-not $T){ Start-Process explorer.exe "/select,`"$pk`"" } }
+      else { if($e.Launcher -eq 'CurseForge'){ Say '  1. CurseForge: Minecraft, Create Custom Profile, внизу Import, выбери этот файл.' }else{ Say '  1. ATLauncher: Instances, Import, выбери этот файл.' }; if(-not $T){ Start-Process explorer.exe "/select,`"$pk`"" } }
       Say '  2. Когда поставится, закрой лаунчер и запусти этот батник ещё раз: он включит автообновление.'; Say "  3. Потом папку $($e.Path) можно удалить."; return
     }
     [IO.File]::Delete("$dst\.sup-novaya")
