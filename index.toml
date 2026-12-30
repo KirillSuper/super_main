@@ -1772,3 +1772,7 @@ hash = "4d2b4aa3b3509ccdee55e4c1837badb97264d74eb32e121117f1a5026ab28e6c"
 [[files]]
 file = "GRAFIKA.bat"
 hash = "dac6ba3da565f6d964cfce832423b3a83b278b996147241d307cf1e40100bfb6"
+
+[[files]]
+file = "mods/fastsearch-1.0.jar"
+hash = "8558d1e57f7536a2f689136a4f72dc90e251c4fd62bf1228af3d2b9573f07480"
