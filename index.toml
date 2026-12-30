@@ -1396,6 +1396,10 @@ hash = "24887d6d13562534be6269de26fc007c5ca30c15347823b2c7852377749fe5b6"
 metafile = true
 
 [[files]]
+file = "mods/spellguard-1.0.jar"
+hash = "958abec9e6db4ff9b92173f237aef9b758cc6b8572e3c7b720a206a36e03ec37"
+
+[[files]]
 file = "mods/starmeteor-1.0.jar"
 hash = "f5ec4c17d547eac24a32791885a85dd50e95c0d3d5b57e60b758f032f593f820"
 
