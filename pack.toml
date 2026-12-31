@@ -1,12 +1,12 @@
 name = "Superior 2.0.2 Muhoed"
 author = "Muhoed"
-version = "1.0.7"
+version = "1.0.8"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "ed365ad1f8b316f69527a25efb0334215a3acf918758fb26047b7c5bb3111931"
+hash = "061f785a6f3a64be3965bc687125fabdbaf1596181203511a3a834a81a4d09bc"
 
 [versions]
 forge = "47.4.29"
