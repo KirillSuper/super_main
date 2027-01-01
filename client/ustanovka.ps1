@@ -5,6 +5,12 @@ $T=$env:SUP_TEST; $app=$env:APPDATA; $loc=$env:LOCALAPPDATA; $usr=$env:USERPROFI
 # папка загрузок может быть перенесена на другой диск
 $dl="$usr\Downloads"; if(-not $T){ try{ $x=(Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders")."{374DE290-123F-4565-9164-39C4925E467B}"; if($x -and (Test-Path -LiteralPath $x)){ $dl=$x } }catch{} }
 Add-Type -A System.IO.Compression; Add-Type -A System.IO.Compression.FileSystem
+# Сам обновлятор берём по прямой ссылке: GitHub API отвечает 403, если с одного адреса много запросов.
+function Add-Installer($mc){
+  $j="$mc\packwiz-installer.jar"; if(Test-Path -LiteralPath $j){ return }
+  try{ (New-Object Net.WebClient).DownloadFile('https://github.com/packwiz/packwiz-installer/releases/download/v0.5.14/packwiz-installer.jar',"$j.tmp"); if((Get-FileHash -LiteralPath "$j.tmp").Hash -eq 'c9f646908d340d84773948a9a7d98bc1dae250d35e1016dc6e2b8459760b5598'){ [IO.File]::Move("$j.tmp",$j) } } catch {}
+  if(Test-Path -LiteralPath "$j.tmp"){ [IO.File]::Delete("$j.tmp") }
+}
 function Say($s,$c='Gray'){ Write-Host $s -ForegroundColor $c }
 function Get-Entry($mc,$launcher,$base,$dir){
   if(-not (Test-Path -LiteralPath "$mc\mods") -or (Test-Path -LiteralPath "$mc\server.properties")){ return }
@@ -154,12 +160,12 @@ function New-Superior {
   Say '[1/4] Распаковываю основу.'; Expand-Base $zip $mc; if($zip -like '*-v2.0.3.zip'){ Set-202 $mc }; [IO.File]::Delete("$mc\.superior-git")
   $java=Get-Java17 $jdir
   Say '[2/4] Качаю моды основы, это несколько минут.'
-  $boot="$mc\packwiz-installer-bootstrap.jar"; (New-Object Net.WebClient).DownloadFile("$repo/client/packwiz-installer-bootstrap.jar",$boot)
+  $boot="$mc\packwiz-installer-bootstrap.jar"; (New-Object Net.WebClient).DownloadFile("$repo/client/packwiz-installer-bootstrap.jar",$boot); Add-Installer $mc; $nu=@(if(Test-Path -LiteralPath "$mc\packwiz-installer.jar"){'--bootstrap-no-update'})
   $good=$false; $log="$mc\ustanovka.log"
   for($try=1;$try -le 4 -and -not $good;$try++){
     if($try -gt 1){ Say "  сеть подвела, пробую ещё раз ($try из 4)" Yellow }
     Push-Location -LiteralPath $mc; $ErrorActionPreference='Continue'
-    try{ & $java -jar packwiz-installer-bootstrap.jar -g -s client --meta-file packwiz-baza.json "$repo/client/baza/pack.toml" 2>&1 | % { $s="$_"; [IO.File]::AppendAllText($log,"$s`r`n"); if($s -match '^\((\d+)/(\d+)\)'){ Write-Host "`r  $($Matches[1]) из $($Matches[2])   " -NoNewline }; if($s -match 'Finished successfully'){ $good=$true } } } finally { $ErrorActionPreference='Stop'; Pop-Location }
+    try{ & $java -jar packwiz-installer-bootstrap.jar @nu -g -s client --meta-file packwiz-baza.json "$repo/client/baza/pack.toml" 2>&1 | % { $s="$_"; [IO.File]::AppendAllText($log,"$s`r`n"); if($s -match '^\((\d+)/(\d+)\)'){ Write-Host "`r  $($Matches[1]) из $($Matches[2])   " -NoNewline }; if($s -match 'Finished successfully'){ $good=$true } } } finally { $ErrorActionPreference='Stop'; Pop-Location }
     Write-Host ''
   }
   if(-not $good){ throw "Основа не докачалась. Запусти батник снова, он продолжит. Если повторится, скинь файл $log" }
@@ -220,7 +226,7 @@ try {
     if(Test-Path -LiteralPath "$mc\options.txt"){ Copy-Item -LiteralPath "$mc\options.txt" "$bak\options.txt" -Force }
   }
   if(-not $e.New){ Say '[2/3] Качаю файлы обновления и настраиваю запуск.' }
-  $w=New-Object Net.WebClient; foreach($f in 'packwiz-installer-bootstrap.jar','obnovit.bat'){ $w.DownloadFile("$repo/client/$f","$mc\$f") }
+  $w=New-Object Net.WebClient; foreach($f in 'packwiz-installer-bootstrap.jar','obnovit.bat'){ $w.DownloadFile("$repo/client/$f","$mc\$f") }; Add-Installer $mc
   $auto=$false
   if($e.Kind -eq 'prism'){ $set=[ordered]@{ PreLaunchCommand=$hook; OverrideCommands='true' }; if(-not $ready -and -not $e.New){ $set['name']=$newName }; Set-Cfg "$dst\instance.cfg" $set; $auto=$true }
   elseif($e.Kind -eq 'atl'){ $auto=Set-Atl "$mc\instance.json" }
